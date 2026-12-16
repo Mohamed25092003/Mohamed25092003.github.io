@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="700" viewBox="0 0 1280 700" role="img" aria-labelledby="title desc">
+  <title id="title">Surosa Copilot And Chatbot Flow</title>
+  <desc id="desc">Flow for patient chatbot streaming, doctor copilot patient summaries, and medicine suggestions through backend-authenticated AI service endpoints.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#0a1020"/>
+      <stop offset="100%" stop-color="#1b2642"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#a5b4fc"/>
+    </marker>
+    <style>
+      .title{font:800 30px Inter,Arial,sans-serif;fill:#f8fafc}
+      .label{font:700 18px Inter,Arial,sans-serif;fill:#f8fafc}
+      .small{font:500 13px Inter,Arial,sans-serif;fill:#cbd5e1}
+      .tiny{font:500 12px Inter,Arial,sans-serif;fill:#94a3b8}
+      .box{fill:#111827;stroke:#334155;stroke-width:1.5;rx:16}
+      .backend{fill:#1e1b4b;stroke:#a78bfa;stroke-width:1.8;rx:16}
+      .ai{fill:#12342f;stroke:#2dd4bf;stroke-width:1.8;rx:16}
+      .stream{fill:#251425;stroke:#f75e89;stroke-width:1.8;rx:16}
+      .line{stroke:#a5b4fc;stroke-width:2.2;fill:none;marker-end:url(#arrow)}
+      .dash{stroke:#94a3b8;stroke-width:1.8;fill:none;stroke-dasharray:7 6;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1280" height="700" fill="url(#bg)"/>
+  <text x="56" y="58" class="title">Copilot, Medicine Suggestion, And Chatbot Flow</text>
+  <text x="56" y="86" class="small">The backend owns user authorization and persistence; this service owns model prompts, validation, and structured AI output.</text>
+
+  <rect x="74" y="138" width="245" height="100" class="box"/>
+  <text x="106" y="176" class="label">Doctor Copilot UI</text>
+  <text x="106" y="205" class="small">Patient summary and medicine mode</text>
+
+  <rect x="74" y="308" width="245" height="100" class="box"/>
+  <text x="106" y="346" class="label">Patient Chatbot UI</text>
+  <text x="106" y="375" class="small">Persisted backend history</text>
+
+  <rect x="444" y="132" width="270" height="112" class="backend"/>
+  <text x="480" y="170" class="label">Backend Copilot API</text>
+  <text x="480" y="200" class="small">Doctor auth, patient assignment</text>
+  <text x="480" y="223" class="tiny">Forwards Bearer + internal token</text>
+
+  <rect x="444" y="302" width="270" height="112" class="backend"/>
+  <text x="480" y="340" class="label">Backend Chatbot API</text>
+  <text x="480" y="370" class="small">Patient auth and persistence</text>
+  <text x="480" y="393" class="tiny">Stores conversations/messages</text>
+
+  <rect x="838" y="102" width="280" height="90" class="ai"/>
+  <text x="874" y="138" class="label">/copilot/summarize</text>
+  <text x="874" y="166" class="small">Fetch records, summarize JSON</text>
+
+  <rect x="838" y="232" width="280" height="90" class="ai"/>
+  <text x="874" y="268" class="label">/copilot/suggest-medicine</text>
+  <text x="874" y="296" class="small">MedicalAnalysis JSON</text>
+
+  <rect x="838" y="362" width="280" height="90" class="stream"/>
+  <text x="874" y="398" class="label">/chatbot</text>
+  <text x="874" y="426" class="small">HF Space streaming response</text>
+
+  <rect x="838" y="522" width="280" height="90" class="backend"/>
+  <text x="874" y="558" class="label">Backend Patient Records</text>
+  <text x="874" y="586" class="small">/api/copilot/patient-records</text>
+
+  <path d="M319 188 L444 188" class="line"/>
+  <path d="M319 358 L444 358" class="line"/>
+  <path d="M714 188 C760 168 795 150 838 147" class="line"/>
+  <path d="M714 188 C760 220 795 262 838 277" class="line"/>
+  <path d="M714 358 C760 376 795 398 838 407" class="line"/>
+  <path d="M978 192 C1030 330 1020 490 978 522" class="dash"/>
+  <path d="M838 567 C760 534 720 330 714 188" class="dash"/>
+
+  <text x="74" y="638" class="tiny">Important: copilot can receive explicit patient_id/patient_name from the frontend/backend path, so doctors do not need to type the patient ID in every prompt.</text>
+</svg>

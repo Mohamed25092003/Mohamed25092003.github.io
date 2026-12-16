@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="700" viewBox="0 0 1280 700" role="img" aria-labelledby="title desc">
+  <title id="title">Surosa Scribing Pipeline</title>
+  <desc id="desc">Audio scribing pipeline from backend upload through validation, resampling, diarization, transcription, Arabic correction, translation, and structured summary parsing.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#08111f"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#93c5fd"/>
+    </marker>
+    <style>
+      .title{font:800 30px Inter,Arial,sans-serif;fill:#f8fafc}
+      .label{font:700 17px Inter,Arial,sans-serif;fill:#f8fafc}
+      .small{font:500 13px Inter,Arial,sans-serif;fill:#cbd5e1}
+      .tiny{font:500 12px Inter,Arial,sans-serif;fill:#94a3b8}
+      .lane{fill:#0f172a;stroke:#334155;stroke-width:1.5;rx:18}
+      .step{fill:#111827;stroke:#38bdf8;stroke-width:1.5;rx:14}
+      .model{fill:#12342f;stroke:#2dd4bf;stroke-width:1.7;rx:14}
+      .guard{fill:#251425;stroke:#f75e89;stroke-width:1.7;rx:14}
+      .line{stroke:#93c5fd;stroke-width:2.2;fill:none;marker-end:url(#arrow)}
+      .dash{stroke:#94a3b8;stroke-width:1.8;fill:none;stroke-dasharray:7 6;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1280" height="700" fill="url(#bg)"/>
+  <text x="56" y="58" class="title">AI Scribing Pipeline</text>
+  <text x="56" y="86" class="small">The service converts browser-recorded Arabic consultation audio into structured medical details for doctor review.</text>
+
+  <rect x="58" y="125" width="1164" height="105" class="lane"/>
+  <text x="86" y="158" class="label">Input And Audio Preparation</text>
+  <rect x="96" y="174" width="165" height="38" class="guard"/>
+  <text x="116" y="199" class="small">Token check</text>
+  <rect x="306" y="174" width="165" height="38" class="step"/>
+  <text x="326" y="199" class="small">Extension check</text>
+  <rect x="516" y="174" width="165" height="38" class="step"/>
+  <text x="536" y="199" class="small">Audio sniff/decode</text>
+  <rect x="726" y="174" width="165" height="38" class="step"/>
+  <text x="746" y="199" class="small">Resample 16 kHz</text>
+
+  <rect x="58" y="278" width="1164" height="105" class="lane"/>
+  <text x="86" y="311" class="label">Speech And Language Processing</text>
+  <rect x="96" y="327" width="165" height="38" class="model"/>
+  <text x="116" y="352" class="small">Diarization</text>
+  <rect x="306" y="327" width="165" height="38" class="model"/>
+  <text x="326" y="352" class="small">Whisper ASR</text>
+  <rect x="516" y="327" width="165" height="38" class="model"/>
+  <text x="536" y="352" class="small">Arabic correction</text>
+  <rect x="726" y="327" width="165" height="38" class="model"/>
+  <text x="746" y="352" class="small">Medical translation</text>
+
+  <rect x="58" y="431" width="1164" height="105" class="lane"/>
+  <text x="86" y="464" class="label">Structured Clinical Output</text>
+  <rect x="96" y="480" width="190" height="38" class="model"/>
+  <text x="116" y="505" class="small">LLM JSON extraction</text>
+  <rect x="346" y="480" width="190" height="38" class="step"/>
+  <text x="366" y="505" class="small">Parse response</text>
+  <rect x="596" y="480" width="190" height="38" class="step"/>
+  <text x="616" y="505" class="small">MedicalDetails JSON</text>
+  <rect x="846" y="480" width="190" height="38" class="step"/>
+  <text x="866" y="505" class="small">Backend returns draft</text>
+
+  <path d="M261 193 L306 193" class="line"/>
+  <path d="M471 193 L516 193" class="line"/>
+  <path d="M681 193 L726 193" class="line"/>
+  <path d="M808 212 C808 260 178 271 178 327" class="line"/>
+  <path d="M261 346 L306 346" class="line"/>
+  <path d="M471 346 L516 346" class="line"/>
+  <path d="M681 346 L726 346" class="line"/>
+  <path d="M808 365 C808 413 190 423 190 480" class="line"/>
+  <path d="M286 499 L346 499" class="line"/>
+  <path d="M536 499 L596 499" class="line"/>
+  <path d="M786 499 L846 499" class="line"/>
+  <path d="M178 327 C130 310 130 270 178 230" class="dash"/>
+
+  <text x="72" y="600" class="tiny">Fallback behavior: if diarization fails or returns no useful segments, the service transcribes the full audio instead of failing the entire request.</text>
+  <text x="72" y="626" class="tiny">Clinical rule: the returned summary is a draft. The backend/frontend flow requires doctor review before persisting MedicalDetails.</text>
+</svg>

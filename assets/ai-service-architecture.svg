@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760" role="img" aria-labelledby="title desc">
+  <title id="title">Surosa AI Scribing Service Architecture</title>
+  <desc id="desc">Architecture of the Surosa AI scribing FastAPI service with routes, controllers, models, backend callback, provider APIs, and runtime configuration.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#07111f"/>
+      <stop offset="100%" stop-color="#12314d"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" x2="1">
+      <stop offset="0%" stop-color="#199de2"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#020617" flood-opacity="0.35"/>
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#7dd3fc"/>
+    </marker>
+    <style>
+      .title{font:800 30px Inter,Arial,sans-serif;fill:#f8fafc}
+      .label{font:700 18px Inter,Arial,sans-serif;fill:#f8fafc}
+      .small{font:500 13px Inter,Arial,sans-serif;fill:#cbd5e1}
+      .tiny{font:500 12px Inter,Arial,sans-serif;fill:#94a3b8}
+      .box{fill:#111827;stroke:#334155;stroke-width:1.5;rx:16;filter:url(#shadow)}
+      .core{fill:#0c2538;stroke:#38bdf8;stroke-width:2;rx:18;filter:url(#shadow)}
+      .provider{fill:#12342f;stroke:#2dd4bf;stroke-width:1.7;rx:16;filter:url(#shadow)}
+      .backend{fill:#1e1b4b;stroke:#a78bfa;stroke-width:1.7;rx:16;filter:url(#shadow)}
+      .accent{fill:url(#accent)}
+      .line{stroke:#7dd3fc;stroke-width:2.2;fill:none;marker-end:url(#arrow)}
+      .dash{stroke:#94a3b8;stroke-width:1.8;fill:none;stroke-dasharray:7 6;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1280" height="760" fill="url(#bg)"/>
+  <text x="56" y="58" class="title">Surosa AI Scribing Service Architecture</text>
+  <text x="56" y="86" class="small">FastAPI service for consultation scribing, patient chatbot streaming, doctor copilot summaries, and medicine suggestions.</text>
+
+  <rect x="66" y="150" width="235" height="108" class="box"/>
+  <circle cx="104" cy="188" r="16" class="accent"/>
+  <text x="132" y="193" class="label">Surosa Backend</text>
+  <text x="96" y="228" class="small">Trusted caller with internal token</text>
+
+  <rect x="378" y="110" width="485" height="515" class="core"/>
+  <text x="412" y="152" class="label">FastAPI App</text>
+  <text x="412" y="177" class="tiny">Uvicorn on port 8000, route modules registered from main.py</text>
+
+  <rect x="418" y="218" width="185" height="80" class="box"/>
+  <text x="442" y="251" class="label">Routes</text>
+  <text x="442" y="276" class="small">scribing, chatbot, copilot</text>
+
+  <rect x="638" y="218" width="185" height="80" class="box"/>
+  <text x="662" y="251" class="label">Auth Gate</text>
+  <text x="662" y="276" class="small">Internal service token</text>
+
+  <rect x="418" y="338" width="185" height="80" class="box"/>
+  <text x="442" y="371" class="label">Controllers</text>
+  <text x="442" y="396" class="small">Audio, transcription, AI</text>
+
+  <rect x="638" y="338" width="185" height="80" class="box"/>
+  <text x="662" y="371" class="label">Schemas</text>
+  <text x="662" y="396" class="small">Pydantic output contracts</text>
+
+  <rect x="418" y="458" width="185" height="80" class="box"/>
+  <text x="442" y="491" class="label">Audio Runtime</text>
+  <text x="442" y="516" class="small">ffmpeg, torchaudio</text>
+
+  <rect x="638" y="458" width="185" height="80" class="box"/>
+  <text x="662" y="491" class="label">Config</text>
+  <text x="662" y="516" class="small">Pydantic settings</text>
+
+  <rect x="936" y="122" width="235" height="90" class="provider"/>
+  <text x="970" y="158" class="label">Groq Whisper</text>
+  <text x="970" y="186" class="small">Arabic transcription</text>
+
+  <rect x="936" y="252" width="235" height="90" class="provider"/>
+  <text x="970" y="288" class="label">Groq Llama</text>
+  <text x="970" y="316" class="small">Translation, scribing, copilot</text>
+
+  <rect x="936" y="382" width="235" height="90" class="provider"/>
+  <text x="970" y="418" class="label">Hugging Face</text>
+  <text x="970" y="446" class="small">Qwen correction, diarization auth</text>
+
+  <rect x="936" y="512" width="235" height="90" class="provider"/>
+  <text x="970" y="548" class="label">HF Space</text>
+  <text x="970" y="576" class="small">Patient chatbot stream</text>
+
+  <rect x="936" y="642" width="235" height="70" class="backend"/>
+  <text x="970" y="674" class="label">Backend Records API</text>
+  <text x="970" y="699" class="small">Copilot patient lookup</text>
+
+  <path d="M301 204 C340 210 350 245 378 258" class="line"/>
+  <path d="M603 258 L638 258" class="line"/>
+  <path d="M510 298 L510 338" class="line"/>
+  <path d="M730 298 L730 338" class="line"/>
+  <path d="M510 418 L510 458" class="line"/>
+  <path d="M730 418 L730 458" class="dash"/>
+  <path d="M603 378 L638 378" class="dash"/>
+  <path d="M603 498 C760 440 860 180 936 167" class="line"/>
+  <path d="M823 378 C875 350 900 300 936 297" class="line"/>
+  <path d="M603 378 C760 420 860 435 936 427" class="line"/>
+  <path d="M603 378 C765 500 862 555 936 557" class="line"/>
+  <path d="M823 498 C875 560 900 650 936 677" class="dash"/>
+
+  <text x="66" y="714" class="tiny">Boundary rule: this service should be called by the backend, not directly by the browser. Protected endpoints require X-Internal-Service-Token.</text>
+</svg>
