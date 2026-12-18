@@ -3,621 +3,817 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10120f">
-  <meta name="description" content="Mohamed Naguib — AI Engineer building LLM-powered systems, machine learning products, and production-ready AI backends.">
-  <meta property="og:title" content="Mohamed Naguib — AI Engineer">
+  <meta name="theme-color" content="#fafaf8" id="metaThemeColor">
+  <meta name="description" content="Mohamed Naguib - AI Engineer building LLM-powered systems, machine learning products, and production-ready AI backends.">
+  <meta property="og:title" content="Mohamed Naguib - AI Engineer">
   <meta property="og:description" content="Selected AI, machine learning, and backend engineering work.">
   <meta property="og:type" content="website">
-  <title>Mohamed Naguib — AI Engineer</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c7f36b'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-size='27' font-weight='700' fill='%2310120f'%3EMN%3C/text%3E%3C/svg%3E">
-  <style>
-    :root {
-      --bg: #10120f;
-      --bg-soft: #151813;
-      --panel: #191d18;
-      --panel-2: #20251e;
-      --line: rgba(235, 242, 222, .12);
-      --text: #f1f3e9;
-      --muted: #a5ad9c;
-      --soft: #c6cdbd;
-      --accent: #c7f36b;
-      --accent-2: #92b94d;
-      --warm: #d8e6b9;
-      --radius: 22px;
-      --max: 1160px;
-      --shadow: 0 24px 70px rgba(0,0,0,.28);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-    body {
-      margin: 0; color: var(--text); background:
-        radial-gradient(ellipse at 78% 7%, rgba(125,155,69,.10), transparent 31rem),
-        radial-gradient(ellipse at 0% 55%, rgba(108,133,67,.07), transparent 30rem),
-        var(--bg);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6; -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    img { max-width: 100%; display: block; }
-    .container { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 10px; color: var(--accent);
-      font-size: .73rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
-    }
-    .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--accent); }
-    .section { padding: 112px 0; }
-    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 38px; }
-    h1,h2,h3,p { margin-top: 0; }
-    h1 { font-size: clamp(3rem, 7.5vw, 6.7rem); line-height: .98; letter-spacing: -.075em; font-weight: 760; max-width: 850px; margin: 24px 0; }
-    h2 { font-size: clamp(2.1rem, 4vw, 3.5rem); line-height: 1.05; letter-spacing: -.06em; margin: 15px 0 0; }
-    h3 { letter-spacing: -.035em; }
-    .accent-text { color: var(--accent); }
-    .muted { color: var(--muted); }
-    .topbar {
-      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
-      background: rgba(16,18,15,.82); border-bottom: 1px solid rgba(255,255,255,.06);
-    }
-    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.04em; }
-    .brand-mark {
-      width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
-      background: var(--accent); color: #12150f; font-size: .85rem; letter-spacing: -.06em;
-    }
-    .brand-name { font-size: .98rem; }
-    .nav-links { display: flex; align-items: center; gap: 30px; color: var(--soft); font-size: .86rem; }
-    .nav-links a { transition: color .2s ease; }
-    .nav-links a:hover { color: var(--accent); }
-    .nav-actions { display: flex; align-items: center; gap: 12px; }
-    .menu-toggle { display: none; border: 1px solid var(--line); background: transparent; color: var(--text); border-radius: 12px; padding: 9px 12px; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      min-height: 48px; padding: 0 19px; border-radius: 999px; font-weight: 750; font-size: .88rem;
-      border: 1px solid transparent; cursor: pointer; transition: transform .2s, background .2s, border-color .2s;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: var(--accent); color: #14170f; }
-    .btn-primary:hover { background: #d6ff86; }
-    .btn-ghost { border-color: var(--line); color: var(--text); background: rgba(255,255,255,.02); }
-    .btn-ghost:hover { border-color: rgba(199,243,107,.55); }
-    .btn-small { min-height: 40px; padding: 0 15px; font-size: .8rem; }
-    .hero { padding: 94px 0 88px; overflow: hidden; }
-    .hero-grid { display: grid; grid-template-columns: minmax(0,1.22fr) minmax(320px,.78fr); gap: 52px; align-items: center; }
-    .hero-copy .intro { max-width: 670px; color: var(--muted); font-size: clamp(1.02rem, 1.6vw, 1.18rem); margin: 0 0 30px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 32px; color: var(--muted); font-size: .82rem; }
-    .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px rgba(199,243,107,.7); }
-    .hero-visual {
-      position: relative; min-height: 460px; padding: 24px; border: 1px solid var(--line); border-radius: 30px;
-      background: linear-gradient(145deg, rgba(38,47,31,.85), rgba(22,26,21,.96) 55%);
-      box-shadow: var(--shadow); overflow: hidden;
-    }
-    .hero-visual::before {
-      content: ""; position: absolute; width: 330px; height: 330px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(199,243,107,.2), rgba(199,243,107,0) 68%);
-      right: -100px; top: -130px; pointer-events: none;
-    }
-    .visual-top { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 1; }
-    .visual-label { color: var(--muted); font-size: .68rem; font-weight: 800; letter-spacing: .14em; }
-    .visual-live { color: var(--accent); border: 1px solid rgba(199,243,107,.25); border-radius: 999px; padding: 5px 9px; font-size: .66rem; }
-    .visual-orbit { height: 170px; display: grid; place-items: center; position: relative; }
-    .orbit-ring { position: absolute; width: 155px; height: 155px; border: 1px solid rgba(199,243,107,.28); border-radius: 50%; }
-    .orbit-ring::before,.orbit-ring::after { content: ""; position: absolute; inset: 17px; border: 1px dashed rgba(199,243,107,.25); border-radius: 50%; }
-    .orbit-ring::after { inset: 38px; border-style: solid; }
-    .orbit-core { width: 72px; height: 72px; display: grid; place-items: center; border-radius: 22px; background: var(--accent); color: #15190f; font-size: 1.1rem; font-weight: 900; box-shadow: 0 0 48px rgba(199,243,107,.22); transform: rotate(-8deg); }
-    .orbit-node { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 15px rgba(199,243,107,.8); }
-    .node-a { top: 22px; left: 26%; } .node-b { right: 18%; top: 75px; } .node-c { bottom: 13px; left: 39%; }
-    .visual-stack { display: grid; gap: 10px; position: relative; z-index: 1; }
-    .stack-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 15px; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; background: rgba(10,13,9,.36); }
-    .stack-row strong { display: block; font-size: .84rem; }
-    .stack-row small { display: block; color: var(--muted); font-size: .72rem; }
-    .stack-icon { flex: 0 0 34px; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(199,243,107,.11); color: var(--accent); font-weight: 900; font-size: .72rem; }
-    .hero-footnote { color: var(--muted); font-size: .7rem; margin: 14px 2px 0; }
-    .ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(255,255,255,.015); overflow: hidden; }
-    .ticker-track { display: flex; justify-content: space-between; gap: 30px; padding: 17px 0; white-space: nowrap; color: #b5bdab; font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-    .ticker-track span::before { content: "✳"; color: var(--accent); margin-right: 12px; }
-    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; }
-    .about-copy { color: var(--muted); font-size: 1.02rem; max-width: 690px; }
-    .about-copy p { margin-bottom: 17px; }
-    .about-copy strong { color: var(--text); font-weight: 700; }
-    .value-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 28px; }
-    .value-card { padding: 19px; background: var(--panel); border: 1px solid var(--line); border-radius: 17px; }
-    .value-card .number { color: var(--accent); font-size: .75rem; font-weight: 850; letter-spacing: .12em; }
-    .value-card h3 { font-size: .94rem; margin: 13px 0 6px; }
-    .value-card p { font-size: .78rem; color: var(--muted); margin: 0; }
-    .work-section { background: linear-gradient(180deg, rgba(255,255,255,.012), transparent); border-top: 1px solid rgba(255,255,255,.04); border-bottom: 1px solid rgba(255,255,255,.04); }
-    .section-note { max-width: 390px; color: var(--muted); font-size: .88rem; margin: 0; }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 25px; }
-    .filter-btn { border: 1px solid var(--line); color: var(--muted); background: transparent; border-radius: 999px; padding: 8px 14px; font-size: .76rem; cursor: pointer; }
-    .filter-btn.active,.filter-btn:hover { background: rgba(199,243,107,.1); color: var(--accent); border-color: rgba(199,243,107,.35); }
-    .project-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
-    .project-card {
-      min-width: 0; border: 1px solid var(--line); border-radius: 23px; overflow: hidden;
-      background: var(--panel); transition: transform .25s, border-color .25s, box-shadow .25s;
-    }
-    .project-card:hover { transform: translateY(-5px); border-color: rgba(199,243,107,.34); box-shadow: 0 22px 55px rgba(0,0,0,.2); }
-    .project-card[hidden] { display: none; }
-    .project-image { height: 255px; padding: 16px; background: #20251e; overflow: hidden; position: relative; }
-    .project-image img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
-    .project-image.contain img { object-fit: contain; background: #f5f6f2; }
-    .project-image.surosa { background: linear-gradient(140deg,#192f34,#263c35); }
-    .project-image.surosa img { object-fit: contain; background: #fff; padding: 10px; }
-    .project-image.sales { background: #f3f4ef; }
-    .project-image.sales img { object-fit: contain; }
-    .project-image.movie img { object-position: top center; }
-    .project-content { padding: 23px 24px 24px; }
-    .project-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .7rem; }
-    .project-index { color: var(--accent); font-weight: 850; letter-spacing: .12em; }
-    .project-content h3 { font-size: 1.45rem; margin: 10px 0 8px; }
-    .project-content p { color: var(--muted); font-size: .87rem; margin-bottom: 17px; }
-    .tag-list { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 19px; }
-    .tag { display: inline-flex; align-items: center; padding: 5px 9px; border-radius: 999px; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.07); color: #c4cbbb; font-size: .68rem; }
-    .text-link { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); font-size: .8rem; font-weight: 800; }
-    .text-link:hover { gap: 13px; }
-    .case-studies { padding-top: 82px; }
-    .case-study { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 44px; align-items: center; padding: 40px; border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(140deg,rgba(255,255,255,.035),rgba(255,255,255,.012)); margin-bottom: 18px; }
-    .case-study:nth-child(even) .case-visual { order: 2; }
-    .case-visual { min-width: 0; }
-    .case-visual img { width: 100%; border-radius: 15px; border: 1px solid rgba(255,255,255,.1); background: #f5f5f1; }
-    .case-visual .secondary-visual { margin-top: 12px; max-height: 190px; object-fit: contain; }
-    .visual-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-    .visual-pair img { width: 100%; height: 150px; object-fit: contain; border-radius: 12px; border: 1px solid rgba(255,255,255,.1); background: #fff; }
-    .case-copy .eyebrow { margin-bottom: 10px; }
-    .case-copy h3 { font-size: clamp(1.65rem,3vw,2.5rem); line-height: 1.08; margin: 0 0 14px; }
-    .case-copy p { color: var(--muted); font-size: .91rem; }
-    .case-copy h4 { margin: 22px 0 9px; font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; color: var(--soft); }
-    .feature-list { display: grid; gap: 9px; list-style: none; padding: 0; margin: 0 0 20px; }
-    .feature-list li { position: relative; padding-left: 20px; color: #c5ccbb; font-size: .82rem; }
-    .feature-list li::before { content: "↗"; position: absolute; left: 0; color: var(--accent); font-weight: 900; }
-    .contribution { padding: 13px 15px; border-left: 2px solid var(--accent); background: rgba(199,243,107,.055); border-radius: 0 12px 12px 0; color: #d4dbc9; font-size: .82rem; margin: 18px 0; }
-    .note { color: #9da795; font-size: .72rem; margin-top: 10px; }
-    .experience-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: 70px; }
-    .timeline { border-left: 1px solid rgba(199,243,107,.3); padding-left: 26px; display: grid; gap: 28px; }
-    .timeline-item { position: relative; }
-    .timeline-item::before { content: ""; position: absolute; left: -32px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px rgba(199,243,107,.09); }
-    .timeline-date { color: var(--accent); font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-    .timeline-item h3 { margin: 5px 0 3px; font-size: 1.08rem; }
-    .timeline-role { color: var(--soft); font-size: .82rem; margin-bottom: 7px; }
-    .timeline-item p { color: var(--muted); font-size: .82rem; margin: 0; max-width: 700px; }
-    .skills-wrap { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
-    .skill-group { border: 1px solid var(--line); background: var(--panel); border-radius: 18px; padding: 21px; }
-    .skill-group h3 { font-size: .9rem; margin: 0 0 14px; }
-    .skill-group .tag-list { margin: 0; }
-    .education-card { display: flex; justify-content: space-between; gap: 25px; align-items: center; border: 1px solid var(--line); background: var(--panel); border-radius: 20px; padding: 25px; margin-top: 24px; }
-    .education-card h3 { margin: 0 0 4px; font-size: 1.08rem; }
-    .education-card p { margin: 0; color: var(--muted); font-size: .84rem; }
-    .grade { color: var(--accent); font-size: .8rem; font-weight: 800; white-space: nowrap; }
-    .award-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-    .award { padding: 10px 13px; border: 1px solid rgba(199,243,107,.2); background: rgba(199,243,107,.05); color: #d8e7bd; border-radius: 12px; font-size: .76rem; }
-    .contact-section { padding-bottom: 70px; }
-    .contact-panel { padding: clamp(28px,5vw,58px); border-radius: 30px; background: var(--accent); color: #14180f; position: relative; overflow: hidden; }
-    .contact-panel::after { content: "MN"; position: absolute; right: 3%; bottom: -27%; font-size: clamp(10rem,25vw,22rem); font-weight: 900; letter-spacing: -.12em; line-height: 1; color: rgba(20,24,15,.06); pointer-events: none; }
-    .contact-panel .eyebrow { color: #344322; }
-    .contact-panel .eyebrow::before { background: #344322; }
-    .contact-panel h2 { max-width: 720px; margin: 15px 0 16px; }
-    .contact-panel p { color: #3e4c2b; max-width: 570px; font-size: .96rem; }
-    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; position: relative; z-index: 1; }
-    .contact-panel .btn-primary { background: #151a10; color: var(--accent); }
-    .contact-panel .btn-ghost { color: #17200f; border-color: rgba(20,24,15,.28); background: transparent; }
-    .contact-details { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 24px; color: #344322; font-size: .8rem; position: relative; z-index: 1; }
-    footer { padding: 22px 0 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: .74rem; }
-    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-    .footer-links { display: flex; gap: 17px; }
-    .footer-links a:hover { color: var(--accent); }
-    .back-top { color: var(--accent); }
-    @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
-      .hero-visual { min-height: 420px; max-width: 620px; }
-      .about-grid,.experience-grid { grid-template-columns: 1fr; gap: 30px; }
-      .case-study { padding: 26px; gap: 26px; }
-      .section-head { align-items: start; flex-direction: column; }
-    }
-    @media (max-width: 680px) {
-      .container { width: min(100% - 32px, var(--max)); }
-      .section { padding: 78px 0; }
-      .nav { min-height: 68px; }
-      .nav-links {
-        display: none; position: absolute; left: 16px; right: 16px; top: 76px; padding: 17px;
-        flex-direction: column; align-items: stretch; gap: 0; background: #1a1e17; border: 1px solid var(--line); border-radius: 16px;
-      }
-      .nav-links.open { display: flex; }
-      .nav-links a { padding: 11px 8px; }
-      .nav-actions .btn { display: none; }
-      .menu-toggle { display: inline-flex; }
-      .hero { padding: 72px 0 66px; }
-      h1 { font-size: clamp(3rem, 15vw, 5rem); }
-      .hero-visual { min-height: 400px; padding: 18px; }
-      .ticker-track { justify-content: flex-start; overflow: hidden; gap: 25px; }
-      .value-grid,.project-grid,.skills-wrap { grid-template-columns: 1fr; }
-      .project-image { height: 220px; }
-      .case-study { grid-template-columns: 1fr; padding: 19px; }
-      .case-study:nth-child(even) .case-visual { order: 0; }
-      .visual-pair img { height: 118px; }
-      .education-card { align-items: flex-start; flex-direction: column; gap: 10px; }
-      .footer-row { align-items: flex-start; flex-direction: column; }
-      .contact-panel { border-radius: 22px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *,*::before,*::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-    }
-  </style>
+  <title>Mohamed Naguib - AI Engineer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%23111214'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='system-ui,sans-serif' font-size='26' font-weight='700' fill='%23F5F5F3'%3EMN%3C/text%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="assets/naguib-image.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/halftone-small.webp" media="(max-width: 767px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/halftone.webp" media="(min-width: 768px)" fetchpriority="high">
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        var saved = localStorage.getItem("mn_theme_v2");
+        if (saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          root.setAttribute("data-theme", "dark");
+          var meta = document.getElementById("metaThemeColor");
+          if (meta) meta.setAttribute("content", "#121312");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
+  <!-- Official @phosphor-icons/core symbol sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sr-only" aria-hidden="true" focusable="false">
+    <symbol id="ph-arrow-up-right" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol>
+    <symbol id="ph-arrow-down-right" viewBox="0 0 256 256"><path d="M200,88V192a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h84.69L58.34,69.66A8,8,0,0,1,69.66,58.34L184,172.69V88a8,8,0,0,1,16,0Z"/></symbol>
+    <symbol id="ph-arrow-down" viewBox="0 0 256 256"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></symbol>
+    <symbol id="ph-arrow-up" viewBox="0 0 256 256"><path d="M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"/></symbol>
+    <symbol id="ph-sun" viewBox="0 0 256 256"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></symbol>
+    <symbol id="ph-moon" viewBox="0 0 256 256"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol>
+    <symbol id="ph-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol>
+    <symbol id="ph-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+    <symbol id="ph-arrows-out" viewBox="0 0 256 256"><path d="M216,48V96a8,8,0,0,1-16,0V67.31l-42.34,42.35a8,8,0,0,1-11.32-11.32L188.69,56H160a8,8,0,0,1,0-16h48A8,8,0,0,1,216,48ZM98.34,146.34,56,188.69V160a8,8,0,0,0-16,0v48a8,8,0,0,0,8,8H96a8,8,0,0,0,0-16H67.31l42.35-42.34a8,8,0,0,0-11.32-11.32ZM208,152a8,8,0,0,0-8,8v28.69l-42.34-42.35a8,8,0,0,0-11.32,11.32L188.69,200H160a8,8,0,0,0,0,16h48a8,8,0,0,0,8-8V160A8,8,0,0,0,208,152ZM67.31,56H96a8,8,0,0,0,0-16H48a8,8,0,0,0-8,8V96a8,8,0,0,0,16,0V67.31l42.34,42.35a8,8,0,0,0,11.32-11.32Z"/></symbol>
+    <symbol id="ph-caret-left" viewBox="0 0 256 256"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></symbol>
+    <symbol id="ph-caret-right" viewBox="0 0 256 256"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></symbol>
+    <symbol id="ph-copy" viewBox="0 0 256 256"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></symbol>
+    <symbol id="ph-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
+    <symbol id="ph-map-pin" viewBox="0 0 256 256"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol>
+    <symbol id="ph-graph" viewBox="0 0 256 256"><path d="M200,152a31.84,31.84,0,0,0-19.53,6.68l-23.11-18A31.65,31.65,0,0,0,160,128c0-.74,0-1.48-.08-2.21l13.23-4.41A32,32,0,1,0,168,104c0,.74,0,1.48.08,2.21l-13.23,4.41A32,32,0,0,0,128,96a32.59,32.59,0,0,0-5.27.44L115.89,81A32,32,0,1,0,96,88a32.59,32.59,0,0,0,5.27-.44l6.84,15.4a31.92,31.92,0,0,0-8.57,39.64L73.83,165.44a32.06,32.06,0,1,0,10.63,12l25.71-22.84a31.91,31.91,0,0,0,37.36-1.24l23.11,18A31.65,31.65,0,0,0,168,184a32,32,0,1,0,32-32Zm0-64a16,16,0,1,1-16,16A16,16,0,0,1,200,88ZM80,56A16,16,0,1,1,96,72,16,16,0,0,1,80,56ZM56,208a16,16,0,1,1,16-16A16,16,0,0,1,56,208Zm56-80a16,16,0,1,1,16,16A16,16,0,0,1,112,128Zm88,72a16,16,0,1,1,16-16A16,16,0,0,1,200,200Z"/></symbol>
+    <symbol id="ph-brain" viewBox="0 0 256 256"><path d="M248,124a56.11,56.11,0,0,0-32-50.61V72a48,48,0,0,0-88-26.49A48,48,0,0,0,40,72v1.39a56,56,0,0,0,0,101.2V176a48,48,0,0,0,88,26.49A48,48,0,0,0,216,176v-1.41A56.09,56.09,0,0,0,248,124ZM88,208a32,32,0,0,1-31.81-28.56A55.87,55.87,0,0,0,64,180h8a8,8,0,0,0,0-16H64A40,40,0,0,1,50.67,86.27,8,8,0,0,0,56,78.73V72a32,32,0,0,1,64,0v68.26A47.8,47.8,0,0,0,88,128a8,8,0,0,0,0,16,32,32,0,0,1,0,64Zm104-44h-8a8,8,0,0,0,0,16h8a55.87,55.87,0,0,0,7.81-.56A32,32,0,1,1,168,144a8,8,0,0,0,0-16,47.8,47.8,0,0,0-32,12.26V72a32,32,0,0,1,64,0v6.73a8,8,0,0,0,5.33,7.54A40,40,0,0,1,192,164Zm16-52a8,8,0,0,1-8,8h-4a36,36,0,0,1-36-36V80a8,8,0,0,1,16,0v4a20,20,0,0,0,20,20h4A8,8,0,0,1,208,112ZM60,120H56a8,8,0,0,1,0-16h4A20,20,0,0,0,80,84V80a8,8,0,0,1,16,0v4A36,36,0,0,1,60,120Z"/></symbol>
+    <symbol id="ph-stack" viewBox="0 0 256 256"><path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"/></symbol>
+    <symbol id="ph-download-simple" viewBox="0 0 256 256"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></symbol>
+    <symbol id="ph-graduation-cap" viewBox="0 0 256 256"><path d="M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z"/></symbol>
+    <symbol id="ph-cpu" viewBox="0 0 256 256"><path d="M152,96H104a8,8,0,0,0-8,8v48a8,8,0,0,0,8,8h48a8,8,0,0,0,8-8V104A8,8,0,0,0,152,96Zm-8,48H112V112h32Zm88,0H216V112h16a8,8,0,0,0,0-16H216V56a16,16,0,0,0-16-16H160V24a8,8,0,0,0-16,0V40H112V24a8,8,0,0,0-16,0V40H56A16,16,0,0,0,40,56V96H24a8,8,0,0,0,0,16H40v32H24a8,8,0,0,0,0,16H40v40a16,16,0,0,0,16,16H96v16a8,8,0,0,0,16,0V216h32v16a8,8,0,0,0,16,0V216h40a16,16,0,0,0,16-16V160h16a8,8,0,0,0,0-16Zm-32,56H56V56H200v95.87s0,.09,0,.13,0,.09,0,.13V200Z"/></symbol>
+    <symbol id="ph-chart-line-up" viewBox="0 0 256 256"><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0V156.69l50.34-50.35a8,8,0,0,1,11.32,0L128,132.69,180.69,80H160a8,8,0,0,1,0-16h40a8,8,0,0,1,8,8v40a8,8,0,0,1-16,0V91.31l-58.34,58.35a8,8,0,0,1-11.32,0L96,123.31l-56,56V200H224A8,8,0,0,1,232,208Z"/></symbol>
+    <symbol id="ph-database" viewBox="0 0 256 256"><path d="M128,24C74.17,24,32,48.6,32,80v96c0,31.4,42.17,56,96,56s96-24.6,96-56V80C224,48.6,181.83,24,128,24Zm80,104c0,9.62-7.88,19.43-21.61,26.92C170.93,163.35,150.19,168,128,168s-42.93-4.65-58.39-13.08C55.88,147.43,48,137.62,48,128V111.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64ZM69.61,53.08C85.07,44.65,105.81,40,128,40s42.93,4.65,58.39,13.08C200.12,60.57,208,70.38,208,80s-7.88,19.43-21.61,26.92C170.93,115.35,150.19,120,128,120s-42.93-4.65-58.39-13.08C55.88,99.43,48,89.62,48,80S55.88,60.57,69.61,53.08ZM186.39,202.92C170.93,211.35,150.19,216,128,216s-42.93-4.65-58.39-13.08C55.88,195.43,48,185.62,48,176V159.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64V176C208,185.62,200.12,195.43,186.39,202.92Z"/></symbol>
+    <symbol id="ph-cloud-arrow-up" viewBox="0 0 256 256"><path d="M178.34,165.66,160,147.31V208a8,8,0,0,1-16,0V147.31l-18.34,18.35a8,8,0,0,1-11.32-11.32l32-32a8,8,0,0,1,11.32,0l32,32a8,8,0,0,1-11.32,11.32ZM160,40A88.08,88.08,0,0,0,81.29,88.68,64,64,0,1,0,72,216h40a8,8,0,0,0,0-16H72a48,48,0,0,1,0-96c1.1,0,2.2,0,3.29.12A88,88,0,0,0,72,128a8,8,0,0,0,16,0,72,72,0,1,1,100.8,66,8,8,0,0,0,3.2,15.34,7.9,7.9,0,0,0,3.2-.68A88,88,0,0,0,160,40Z"/></symbol>
+    <symbol id="ph-code" viewBox="0 0 256 256"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></symbol>
+    <symbol id="ph-translate" viewBox="0 0 256 256"><path d="M247.15,212.42l-56-112a8,8,0,0,0-14.31,0l-21.71,43.43A88,88,0,0,1,108,126.93,103.65,103.65,0,0,0,135.69,64H160a8,8,0,0,0,0-16H104V32a8,8,0,0,0-16,0V48H32a8,8,0,0,0,0,16h87.63A87.76,87.76,0,0,1,96,116.35a87.74,87.74,0,0,1-19-31,8,8,0,1,0-15.08,5.34A103.63,103.63,0,0,0,84,127a87.55,87.55,0,0,1-52,17,8,8,0,0,0,0,16,103.46,103.46,0,0,0,64-22.08,104.18,104.18,0,0,0,51.44,21.31l-26.6,53.19a8,8,0,0,0,14.31,7.16L148.94,192h70.11l13.79,27.58A8,8,0,0,0,240,224a8,8,0,0,0,7.15-11.58ZM156.94,176,184,121.89,211.05,176Z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="topbar">
     <div class="container nav">
-      <a class="brand" href="#top" aria-label="Mohamed Naguib home">
-        <span class="brand-mark">MN</span><span class="brand-name">Mohamed Naguib<span class="accent-text">.</span></span>
+      <a class="brand" href="#top" aria-label="MN Mohamed Naguib. Home">
+        <span class="brand-mark">MN</span>
+        <span class="brand-name">Mohamed Naguib<span class="accent-text">.</span></span>
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+        <a href="#work" data-spy="work">Work</a>
+        <a href="#about" data-spy="about">About</a>
+        <a href="#experience" data-spy="experience">Experience</a>
+        <a href="#skills" data-spy="skills">Skills</a>
+        <a href="#contact" data-spy="contact">Contact</a>
       </nav>
       <div class="nav-actions">
-        <a class="btn btn-primary btn-small" href="assets/Mohamed_Naguib_CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
-        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle theme (d)">
+          <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#ph-moon"></use></svg>
+          <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#ph-sun"></use></svg>
+        </button>
+        <a class="btn-cv" href="assets/Mohamed_Naguib_CV.pdf" download>
+          Download CV
+          <svg class="icon" aria-hidden="true"><use href="#ph-download-simple"></use></svg>
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">
+          <svg class="icon" aria-hidden="true"><use href="#ph-list"></use></svg>
+          <span class="sr-only">Menu</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="container hero-grid">
+  <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-bar"></span></div>
+
+  <main id="main">
+
+    <section class="hero" id="top" aria-labelledby="name">
+      <div class="container hero-layout">
         <div class="hero-copy">
-          <div class="eyebrow">AI Engineer · Alexandria, Egypt</div>
-          <h1>I turn complex ideas into <span class="accent-text">intelligent systems.</span></h1>
-          <p class="intro">I build AI-powered products across LLM applications, machine learning, backend services, and deployment — connecting useful models to software people can actually work with.</p>
+          <div class="hero-eyebrow">
+            <span>AI Engineer</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#ph-map-pin"></use></svg> Alexandria, Egypt</span>
+          </div>
+          <h1 id="name">Mohamed<br>Naguib<span class="accent-text">.</span></h1>
+          <p class="hero-intro">I turn complex ideas into intelligent systems, from LLM applications and machine learning models to production-ready backend services.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#work">Explore selected work <span aria-hidden="true">↘</span></a>
-            <a class="btn btn-ghost" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="hero-meta">
-            <span><i class="dot"></i> Based in Alexandria, Egypt</span>
-            <span>Python · LLMs · Machine Learning</span>
+            <a class="btn-primary" href="#work">Explore selected work <svg class="icon" aria-hidden="true"><use href="#ph-arrow-down-right"></use></svg></a>
+            <a class="btn-secondary" href="#contact">Get in touch <svg class="icon" aria-hidden="true"><use href="#ph-arrow-up-right"></use></svg></a>
           </div>
         </div>
-        <div class="hero-visual" aria-label="Illustration of AI engineering workflows">
-          <div class="visual-top"><span class="visual-label">ENGINEERING SNAPSHOT / 01</span><span class="visual-live">AI × SOFTWARE</span></div>
-          <div class="visual-orbit">
-            <div class="orbit-ring"></div><span class="orbit-node node-a"></span><span class="orbit-node node-b"></span><span class="orbit-node node-c"></span>
-            <div class="orbit-core">MN / AI</div>
-          </div>
-          <div class="visual-stack">
-            <div class="stack-row"><span><strong>LLM & agent workflows</strong><small>Reasoning · tool use · structured outputs</small></span><span class="stack-icon">01</span></div>
-            <div class="stack-row"><span><strong>Machine learning systems</strong><small>Forecasting · recommendations · evaluation</small></span><span class="stack-icon">02</span></div>
-            <div class="stack-row"><span><strong>Backend & deployment</strong><small>FastAPI · Docker · CI/CD</small></span><span class="stack-icon">03</span></div>
-          </div>
-          <p class="hero-footnote">From data and model workflows to APIs and deployable services.</p>
-        </div>
+        <figure class="portrait" data-parallax>
+          <picture>
+            <source media="(max-width: 767px)" srcset="assets/halftone-small.webp">
+            <img class="portrait-print" src="assets/halftone.webp" alt="" width="1080" height="1080" fetchpriority="high">
+          </picture>
+          <img class="portrait-photo" src="assets/naguib-image.jpg" width="960" height="973"
+               alt="Mohamed Naguib, AI Engineer" fetchpriority="high">
+        </figure>
       </div>
     </section>
 
-    <div class="ticker" aria-label="Core areas">
-      <div class="container ticker-track">
-        <span>LLM applications</span><span>Agentic AI</span><span>Machine learning</span><span>Backend engineering</span><span>AI product delivery</span>
+    <div class="snapshot" role="group" aria-label="Engineering snapshot">
+      <div class="container snapshot-grid">
+        <div class="snapshot-row">
+          <svg class="icon" aria-hidden="true"><use href="#ph-graph"></use></svg>
+          <div>
+            <strong>LLM &amp; agent workflows</strong>
+            <p>Reasoning, tool use, structured outputs</p>
+          </div>
+        </div>
+        <div class="snapshot-row">
+          <svg class="icon" aria-hidden="true"><use href="#ph-brain"></use></svg>
+          <div>
+            <strong>Machine learning systems</strong>
+            <p>Forecasting, recommendations, evaluation</p>
+          </div>
+        </div>
+        <div class="snapshot-row">
+          <svg class="icon" aria-hidden="true"><use href="#ph-stack"></use></svg>
+          <div>
+            <strong>Backend &amp; deployment</strong>
+            <p>FastAPI, Docker, CI/CD</p>
+          </div>
+        </div>
       </div>
     </div>
 
-    <section class="section" id="about">
+    <section class="about-section" id="about">
       <div class="container about-grid">
-        <div>
-          <div class="eyebrow">A little about me</div>
-          <h2>Engineering first.<br><span class="accent-text">AI with purpose.</span></h2>
-        </div>
-        <div class="about-copy">
+        <h2 class="rv-item">Engineering first.<br><span class="accent-text">AI with purpose.</span></h2>
+        <div class="about-prose rv-item">
           <p>I’m <strong>Mohamed Naguib</strong>, an AI Engineer with a background in Electronics and Communication Engineering from Alexandria University.</p>
-          <p>I enjoy working across the AI product lifecycle: exploring data, building and integrating models, designing APIs, orchestrating LLM workflows, and packaging services for deployment. My projects range from healthcare AI and cybersecurity risk analysis to forecasting and recommendation systems.</p>
-          <p>I care about making systems useful and dependable — with clear data flows, structured outputs, validation, and practical deployment rather than stopping at a notebook or a model demo.</p>
-          <div class="value-grid">
-            <div class="value-card"><span class="number">01 / BUILD</span><h3>AI systems</h3><p>LLM applications, agents, and task-focused model workflows.</p></div>
-            <div class="value-card"><span class="number">02 / MODEL</span><h3>Applied ML</h3><p>EDA, feature engineering, forecasting, and recommendations.</p></div>
-            <div class="value-card"><span class="number">03 / SHIP</span><h3>Backend delivery</h3><p>APIs, containers, integrations, and CI/CD pipelines.</p></div>
+          <p>I build AI-powered products across the full lifecycle, from exploring data and integrating models to designing APIs, orchestrating LLM workflows, and packaging services for deployment. My projects range from healthcare AI and cybersecurity risk analysis to forecasting and recommendation systems.</p>
+          <p>I care about making systems useful and dependable. That means clear data flows, structured outputs, validation, and software people can actually work with.</p>
+        </div>
+        <dl class="specialties rv-item">
+          <div><dt>AI systems</dt><dd>LLM applications, agents, and task-focused model workflows.</dd></div>
+          <div><dt>Applied ML</dt><dd>EDA, feature engineering, forecasting, and recommendations.</dd></div>
+          <div><dt>Backend delivery</dt><dd>APIs, containers, integrations, and CI/CD pipelines.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="work-section" id="work">
+      <div class="container">
+        <div class="section-header-stack rv-item">
+          <h2 class="section-title">Selected work<span class="accent-text">.</span></h2>
+          <p class="section-lead">A selection of AI products, backend systems, and applied machine-learning projects. Open a case study to see the problem, implementation, and my contribution.</p>
+        </div>
+
+        <div class="work-filter-bar rv-item">
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All projects</button>
+            <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">AI systems</button>
+            <button class="filter-btn" type="button" data-filter="ml" aria-pressed="false">Machine learning</button>
+            <button class="filter-btn" type="button" data-filter="backend" aria-pressed="false">Backend</button>
           </div>
+          <p class="filter-status" id="filterStatus" role="status" aria-live="polite">5 projects</p>
+        </div>
+
+        <div class="exhibition-grid" id="projectGrid" data-visible-count="5">
+          <article class="project-cell rv-item" data-category="ai backend">
+            <div class="cell-kicker"><span>Featured</span><span>Healthcare AI</span></div>
+            <div class="cell-plate cell-plate--dark">
+              <img src="assets/ai-service-architecture.svg" width="1280" height="760" alt="Surosa AI service architecture diagram" loading="lazy" decoding="async">
+            </div>
+            <h3>Surosa</h3>
+            <p>An AI-powered medical consultation platform combining patient chat, doctor copilot workflows, and speech-to-structured clinical documentation.</p>
+            <div class="inline-stack">
+              <span>FastAPI</span><span>Whisper</span><span>Groq</span><span>Hugging Face</span><span>Docker</span>
+            </div>
+            <a class="link-editorial cell-link" href="#surosa">
+              Explore case study
+              <svg class="icon" aria-hidden="true"><use href="#ph-arrow-up-right"></use></svg>
+            </a>
+          </article>
+
+          <article class="project-cell rv-item" data-category="ai backend">
+            <div class="cell-kicker"><span>Featured</span><span>Cybersecurity AI</span></div>
+            <div class="cell-plate cell-plate--cover">
+              <img src="assets/darkatlas-risk-response.webp" width="1188" height="623" alt="DarkAtlas API response showing a security risk assessment" loading="lazy" decoding="async">
+            </div>
+            <h3>DarkAtlas</h3>
+            <p>An AI-assisted attack-surface monitoring backend for asset ingestion, natural-language queries, enrichment, risk scoring, and reporting.</p>
+            <div class="inline-stack">
+              <span>LangChain</span><span>Llama 3.3</span><span>FastAPI</span><span>PostgreSQL</span><span>Docker</span>
+            </div>
+            <a class="link-editorial cell-link" href="#darkatlas">
+              Explore case study
+              <svg class="icon" aria-hidden="true"><use href="#ph-arrow-up-right"></use></svg>
+            </a>
+          </article>
+
+          <article class="project-cell rv-item" data-category="ai backend">
+            <div class="cell-kicker"><span>Individual project</span><span>Business workflows</span></div>
+            <div class="cell-plate">
+              <img src="assets/veriflow-architecture.webp" width="1600" height="973" alt="VeriFlow AI backend architecture diagram" loading="lazy" decoding="async">
+            </div>
+            <h3>VeriFlow AI</h3>
+            <p>An AI-powered backend platform for financial document extraction and validated expense tracking, plus human-reviewed content workflows.</p>
+            <div class="inline-stack">
+              <span>FastAPI</span><span>PostgreSQL</span><span>OCR</span><span>Groq</span><span>Docker</span>
+            </div>
+            <a class="link-editorial cell-link" href="#veriflow">
+              Explore case study
+              <svg class="icon" aria-hidden="true"><use href="#ph-arrow-up-right"></use></svg>
+            </a>
+          </article>
+
+          <article class="project-cell rv-item" data-category="ml backend">
+            <div class="cell-kicker"><span>Collaborative project</span><span>Applied ML</span></div>
+            <div class="cell-plate">
+              <img src="assets/sales-forecast-actual-vs-predicted.webp" width="857" height="451" alt="Actual versus predicted units sold chart from sales forecasting model" loading="lazy" decoding="async">
+            </div>
+            <h3>Sales Forecasting</h3>
+            <p>A time-series forecasting application for product demand and revenue, with model-backed predictions through an interactive Streamlit interface.</p>
+            <div class="inline-stack">
+              <span>XGBoost</span><span>Pandas</span><span>Streamlit</span><span>Docker</span>
+            </div>
+            <a class="link-editorial cell-link" href="#sales">
+              Explore case study
+              <svg class="icon" aria-hidden="true"><use href="#ph-arrow-up-right"></use></svg>
+            </a>
+          </article>
+
+          <article class="project-cell rv-item" data-category="ml">
+            <div class="cell-kicker"><span>ML project</span><span>Recommendation systems</span></div>
+            <div class="cell-plate cell-plate--cover">
+              <img src="assets/movie-recommender-demo.webp" width="1600" height="872" alt="Movie recommendation web application screenshot" loading="lazy" decoding="async">
+            </div>
+            <h3>Movie Recommendation System</h3>
+            <p>A content-based movie recommender that compares movie features and returns similar titles through a Flask web application.</p>
+            <div class="inline-stack">
+              <span>Flask</span><span>Pandas</span><span>CountVectorizer</span><span>Cosine similarity</span>
+            </div>
+            <a class="link-editorial cell-link" href="#movies">
+              Explore case study
+              <svg class="icon" aria-hidden="true"><use href="#ph-arrow-up-right"></use></svg>
+            </a>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section work-section" id="work">
-      <div class="container">
-        <div class="section-head">
-          <div><div class="eyebrow">Selected work</div><h2>Projects built to <span class="accent-text">do the work.</span></h2></div>
-          <p class="section-note">A selection of AI products, backend systems, and applied machine-learning projects. Open a case study to see the problem, implementation, and my contribution.</p>
+    <section class="dossiers-band" aria-label="Case studies">
+      <div class="dossier-rail-bar">
+        <div class="container dossier-rail-inner">
+          <h2>Case studies</h2>
+          <nav class="dossier-tabs" aria-label="Case study index">
+            <a class="dossier-tab" href="#surosa" data-dossier-tab="surosa">
+              <span class="dossier-tab-name">Surosa</span>
+            </a>
+            <a class="dossier-tab" href="#darkatlas" data-dossier-tab="darkatlas">
+              <span class="dossier-tab-name">DarkAtlas</span>
+            </a>
+            <a class="dossier-tab" href="#veriflow" data-dossier-tab="veriflow">
+              <span class="dossier-tab-name">VeriFlow AI</span>
+            </a>
+            <a class="dossier-tab" href="#sales" data-dossier-tab="sales">
+              <span class="dossier-tab-name">Sales Forecasting</span>
+            </a>
+            <a class="dossier-tab" href="#movies" data-dossier-tab="movies">
+              <span class="dossier-tab-name">Movie Recommendation</span>
+            </a>
+          </nav>
         </div>
-        <div class="filters" role="group" aria-label="Filter projects">
-          <button class="filter-btn active" data-filter="all" aria-pressed="true">All projects</button>
-          <button class="filter-btn" data-filter="ai" aria-pressed="false">AI systems</button>
-          <button class="filter-btn" data-filter="ml" aria-pressed="false">Machine learning</button>
-          <button class="filter-btn" data-filter="backend" aria-pressed="false">Backend</button>
-        </div>
+      </div>
 
-        <div class="project-grid" id="projectGrid">
-          <article class="project-card" data-category="ai backend">
-            <div class="project-image surosa"><img src="assets/ai-service-architecture.svg" alt="Surosa AI service architecture diagram"></div>
-            <div class="project-content">
-              <div class="project-topline"><span class="project-index">01 / FEATURED</span><span>Healthcare AI</span></div>
-              <h3>Surosa</h3>
-              <p>An AI-powered medical consultation platform combining patient chat, doctor copilot workflows, and speech-to-structured clinical documentation.</p>
-              <div class="tag-list"><span class="tag">FastAPI</span><span class="tag">Whisper</span><span class="tag">Groq</span><span class="tag">Hugging Face</span><span class="tag">Docker</span></div>
-              <a class="text-link" href="#surosa">Explore case study <span>↗</span></a>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="ai backend">
-            <div class="project-image"><img src="assets/darkatlas-risk-response.webp" alt="DarkAtlas API response showing a security risk assessment"></div>
-            <div class="project-content">
-              <div class="project-topline"><span class="project-index">02 / FEATURED</span><span>Cybersecurity AI</span></div>
-              <h3>DarkAtlas</h3>
-              <p>An AI-assisted attack-surface monitoring backend for asset ingestion, natural-language queries, enrichment, risk scoring, and reporting.</p>
-              <div class="tag-list"><span class="tag">LangChain</span><span class="tag">Llama 3.3</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span></div>
-              <a class="text-link" href="#darkatlas">Explore case study <span>↗</span></a>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="ai backend">
-            <div class="project-image contain"><img src="assets/veriflow-architecture.webp" alt="VeriFlow AI backend architecture diagram"></div>
-            <div class="project-content">
-              <div class="project-topline"><span class="project-index">03 / INDIVIDUAL PROJECT</span><span>Business workflows</span></div>
-              <h3>VeriFlow AI</h3>
-              <p>An AI-powered backend platform for financial document extraction and validated expense tracking, plus human-reviewed content workflows.</p>
-              <div class="tag-list"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">OCR</span><span class="tag">Groq</span><span class="tag">Docker</span></div>
-              <a class="text-link" href="#veriflow">Explore case study <span>↗</span></a>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="ml backend">
-            <div class="project-image sales"><img src="assets/sales-forecast-actual-vs-predicted.webp" alt="Actual versus predicted units sold chart from sales forecasting model"></div>
-            <div class="project-content">
-              <div class="project-topline"><span class="project-index">04 / COLLABORATIVE PROJECT</span><span>Applied ML</span></div>
-              <h3>Sales Forecasting</h3>
-              <p>A time-series forecasting application for product demand and revenue, with model-backed predictions through an interactive Streamlit interface.</p>
-              <div class="tag-list"><span class="tag">XGBoost</span><span class="tag">Pandas</span><span class="tag">Streamlit</span><span class="tag">Docker</span></div>
-              <a class="text-link" href="#sales">Explore case study <span>↗</span></a>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="ml">
-            <div class="project-image movie"><img src="assets/movie-recommender-demo.webp" alt="Movie recommendation web application screenshot"></div>
-            <div class="project-content">
-              <div class="project-topline"><span class="project-index">05 / ML PROJECT</span><span>Recommendation systems</span></div>
-              <h3>Movie Recommendation System</h3>
-              <p>A content-based movie recommender that compares movie features and returns similar titles through a Flask web application.</p>
-              <div class="tag-list"><span class="tag">Flask</span><span class="tag">Pandas</span><span class="tag">CountVectorizer</span><span class="tag">Cosine similarity</span></div>
-              <a class="text-link" href="#movies">Explore case study <span>↗</span></a>
-            </div>
-          </article>
-        </div>
-
-        <div class="case-studies">
-          <article class="case-study" id="surosa">
-            <div class="case-visual">
-              <img src="assets/ai-service-architecture.svg" alt="Surosa AI service architecture">
-              <div class="visual-pair">
-                <img src="assets/scribing-pipeline.svg" alt="Surosa audio transcription and medical scribing pipeline">
-                <img src="assets/copilot-chatbot-flow.svg" alt="Surosa doctor copilot and patient chatbot workflow">
+      <!-- Dossier 01: Surosa -->
+      <article class="dossier-article" id="surosa" data-dossier-title="Surosa">
+        <div class="container dossier-split">
+          <div class="dossier-visual-col rv-item">
+            <div class="dossier-sticky-stage" data-gallery>
+              <div class="specimen-frame" data-surface="dark">
+                <div class="specimen-canvas" data-open-lightbox role="button" tabindex="0" aria-label="Inspect diagram full size">
+                  <img src="assets/ai-service-architecture.svg" width="1280" height="760" alt="Surosa AI service architecture" loading="lazy" decoding="async" data-stage-img>
+                </div>
+                <div class="specimen-bar">
+                  <p class="specimen-caption" data-stage-caption>Surosa AI service architecture</p>
+                  <button class="inspect-btn" type="button" data-open-lightbox>
+                    Inspect
+                    <svg class="icon" aria-hidden="true"><use href="#ph-arrows-out"></use></svg>
+                  </button>
+                </div>
+                <div class="plate-tabs" role="group" aria-label="Surosa diagrams">
+                  <button class="plate-tab" type="button" aria-pressed="true" data-surface="dark" data-src="assets/ai-service-architecture.svg" data-alt="Surosa AI service architecture">
+                    <span class="plate-tab-title">Architecture</span>
+                  </button>
+                  <button class="plate-tab" type="button" aria-pressed="false" data-surface="dark" data-src="assets/scribing-pipeline.svg" data-alt="Surosa audio transcription and medical scribing pipeline">
+                    <span class="plate-tab-title">Scribing pipeline</span>
+                  </button>
+                  <button class="plate-tab" type="button" aria-pressed="false" data-surface="dark" data-src="assets/copilot-chatbot-flow.svg" data-alt="Surosa doctor copilot and patient chatbot workflow">
+                    <span class="plate-tab-title">Copilot &amp; chatbot flow</span>
+                  </button>
+                </div>
               </div>
             </div>
-            <div class="case-copy">
-              <div class="eyebrow">01 / Healthcare AI · Graduation project</div>
-              <h3>Surosa — AI medical consultation platform</h3>
-              <p>Surosa brings together patient-facing and doctor-facing AI workflows. The AI backend exposes protected services for consultation scribing, chatbot responses, patient summaries, and medicine-suggestion analysis.</p>
-              <div class="contribution"><strong>My contribution:</strong> I worked across the core AI/backend system, including the chatbot, doctor copilot, and medical scribing workflows — from model orchestration and API logic to structured output and deployment integration.</div>
-              <h4>What I worked on</h4>
-              <ul class="feature-list">
-                <li>Built an audio pipeline with upload validation, resampling, speaker diarization, and a fallback transcription path.</li>
-                <li>Integrated Groq Whisper transcription, Arabic medical ASR correction, translation, and structured clinical extraction.</li>
-                <li>Implemented doctor copilot workflows for patient-history summaries and medicine-suggestion analysis.</li>
-                <li>Integrated patient chatbot streaming and protected internal service endpoints with token authentication.</li>
-                <li>Containerized the FastAPI service and connected it to GitLab CI/CD deployment workflows.</li>
-              </ul>
-              <div class="tag-list"><span class="tag">FastAPI</span><span class="tag">Groq Whisper</span><span class="tag">Llama</span><span class="tag">Qwen</span><span class="tag">pyannote.audio</span><span class="tag">Pydantic</span><span class="tag">Docker</span><span class="tag">GitLab CI/CD</span></div>
-              <p class="note">Clinical outputs are drafts intended for review by qualified healthcare professionals; the system is an assistive workflow, not an autonomous diagnostic service.</p>
-              <a class="text-link" href="https://github.com/Mohamed25092003" target="_blank" rel="noopener">More projects on GitHub <span>↗</span></a>
-            </div>
-          </article>
+          </div>
 
-          <article class="case-study" id="darkatlas">
-            <div class="case-visual">
-              <img src="assets/darkatlas-agent-response.webp" alt="DarkAtlas agent response with asset inventory and enrichment results">
-              <img class="secondary-visual" src="assets/darkatlas-risk-response.webp" alt="DarkAtlas risk scoring response">
+          <div class="dossier-spec-col rv-item">
+            <span class="dossier-kicker">Healthcare AI · Graduation project</span>
+            <h3>Surosa <span>AI medical consultation platform</span></h3>
+            <p class="dossier-summary">Surosa brings together patient-facing and doctor-facing AI workflows. The AI backend exposes protected services for consultation scribing, chatbot responses, patient summaries, and medicine-suggestion analysis.</p>
+            <div class="contribution-callout"><strong>My contribution:</strong> I worked across the core AI/backend system, including the chatbot, doctor copilot, and medical scribing workflows, from model orchestration and API logic to structured output and deployment integration.</div>
+            <h4 class="spec-subhead">What I worked on</h4>
+            <ul class="ruled-list">
+              <li>Built an audio pipeline with upload validation, resampling, speaker diarization, and a fallback transcription path.</li>
+              <li>Integrated Groq Whisper transcription, Arabic medical ASR correction, translation, and structured clinical extraction.</li>
+              <li>Implemented doctor copilot workflows for patient-history summaries and medicine-suggestion analysis.</li>
+              <li>Integrated patient chatbot streaming and protected internal service endpoints with token authentication.</li>
+              <li>Containerized the FastAPI service and connected it to GitLab CI/CD deployment workflows.</li>
+            </ul>
+            <div class="spec-tags">
+              <span class="spec-tag">FastAPI</span>
+              <span class="spec-tag">Groq Whisper</span>
+              <span class="spec-tag">Llama</span>
+              <span class="spec-tag">Qwen</span>
+              <span class="spec-tag">pyannote.audio</span>
+              <span class="spec-tag">Pydantic</span>
+              <span class="spec-tag">Docker</span>
+              <span class="spec-tag">GitLab CI/CD</span>
             </div>
-            <div class="case-copy">
-              <div class="eyebrow">02 / Cybersecurity · Agentic AI</div>
-              <h3>DarkAtlas — AI-powered asset risk analysis</h3>
-              <p>An attack-surface monitoring backend that combines deterministic security checks with LLM-based analysis. A LangChain agent can interpret a natural-language request and use focused tools to query assets, assess risk, enrich metadata, and generate reports.</p>
-              <div class="contribution"><strong>My work:</strong> Designed the FastAPI service and agent workflow, built the asset-ingestion and deduplication logic, and implemented hybrid risk scoring and report-generation capabilities.</div>
-              <h4>Engineering highlights</h4>
-              <ul class="feature-list">
-                <li>Validated incoming asset records and normalized/deduplicated data before storing it.</li>
-                <li>Combined rule-based checks — including certificate expiry and exposed SSH — with AI analysis of metadata, tags, and service banners.</li>
-                <li>Exposed natural-language agent actions through REST endpoints and tool integrations.</li>
-                <li>Containerized the FastAPI and PostgreSQL services with Docker Compose.</li>
-              </ul>
-              <div class="tag-list"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">LangChain</span><span class="tag">Llama 3.3 via Groq</span><span class="tag">SQLAlchemy</span><span class="tag">PostgreSQL</span><span class="tag">Pydantic</span><span class="tag">Docker Compose</span></div>
-              <a class="text-link" href="https://github.com/Mohamed25092003/Ai-analysis-for-security" target="_blank" rel="noopener">View source repository <span>↗</span></a>
-            </div>
-          </article>
-
-          <article class="case-study" id="veriflow">
-            <div class="case-visual">
-              <img src="assets/veriflow-architecture.webp" alt="VeriFlow AI application architecture">
-              <img class="secondary-visual" src="assets/veriflow-financial-workflow.webp" alt="VeriFlow AI financial document processing workflow">
-            </div>
-            <div class="case-copy">
-              <div class="eyebrow">03 / Individually developed · AI backend</div>
-              <h3>VeriFlow AI — Business document & content workflows</h3>
-              <p>Originally developed in the Impact Circles repository, VeriFlow AI is the portfolio name for an individually built FastAPI backend with two connected capabilities: financial document intelligence and AI-assisted content workflows.</p>
-              <div class="contribution"><strong>Individual project:</strong> I designed and implemented the backend, data workflows, validation logic, persistence, and Docker-based local orchestration.</div>
-              <h4>Two workflow engines</h4>
-              <ul class="feature-list">
-                <li><strong>Financial assistant:</strong> extracts invoice/receipt data from PDFs and images using PDF parsing, OCR, and an LLM.</li>
-                <li><strong>Evidence and validation:</strong> checks extracted values against source text, validates totals, detects duplicates, and saves only validated expenses.</li>
-                <li><strong>Content workflow:</strong> generates LinkedIn, newsletter, and website drafts from supplied research or project information.</li>
-                <li><strong>Human review:</strong> supports revisions, reviewer approval, selected publishing channels, and publication status tracking.</li>
-              </ul>
-              <div class="tag-list"><span class="tag">FastAPI</span><span class="tag">Pydantic</span><span class="tag">PostgreSQL</span><span class="tag">SQLAlchemy</span><span class="tag">Groq</span><span class="tag">Tesseract OCR</span><span class="tag">pypdf</span><span class="tag">Docker Compose</span></div>
-              <p class="note">Publishing is implemented through a local HTTP mock publisher; external LinkedIn, CMS, and newsletter delivery integrations are not connected.</p>
-              <a class="text-link" href="https://github.com/Mohamed25092003/Impact_circles_Assignment" target="_blank" rel="noopener">View source repository <span>↗</span></a>
-            </div>
-          </article>
-
-          <article class="case-study" id="sales">
-            <div class="case-visual">
-              <img src="assets/sales-forecast-actual-vs-predicted.webp" alt="Actual and predicted units sold from a sales forecasting model">
-            </div>
-            <div class="case-copy">
-              <div class="eyebrow">04 / Collaborative project · Applied machine learning</div>
-              <h3>Sales forecasting & demand prediction</h3>
-              <p>A time-series forecasting project that predicts units sold and total revenue across product categories. The application lets users select a category, upload a CSV, inspect predictions, and download the resulting output.</p>
-              <div class="contribution"><strong>My contribution:</strong> I worked on exploratory data analysis, training selected forecasting models, building the Streamlit application, and Docker-based deployment.</div>
-              <h4>Work delivered</h4>
-              <ul class="feature-list">
-                <li>Explored the sales data and investigated distributions, relationships, and time-based patterns.</li>
-                <li>Trained selected XGBoost models and worked with time-based and lag features.</li>
-                <li>Built the Streamlit interface for category-based prediction and CSV upload/download workflows.</li>
-                <li>Packaged the application and model artifacts for reproducible Docker deployment.</li>
-              </ul>
-              <div class="tag-list"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">EDA</span><span class="tag">XGBoost</span><span class="tag">Scikit-learn</span><span class="tag">Streamlit</span><span class="tag">Docker</span></div>
-              <a class="text-link" href="https://github.com/Mohamed25092003/Sales-Forecasting-and-Demand-Prediction" target="_blank" rel="noopener">View source repository <span>↗</span></a>
-            </div>
-          </article>
-
-          <article class="case-study" id="movies">
-            <div class="case-visual">
-              <img src="assets/movie-recommender-demo.webp" alt="Movie recommendation application showing similar movie recommendations">
-            </div>
-            <div class="case-copy">
-              <div class="eyebrow">05 / Machine learning · Recommendation systems</div>
-              <h3>Movie recommendation system</h3>
-              <p>A content-based recommender built with the TMDB 5000 movie dataset. The application takes a movie title and returns similar movies using feature-based similarity.</p>
-              <div class="contribution"><strong>My work:</strong> Implemented the recommendation pipeline and connected it to a Flask web interface.</div>
-              <h4>Implementation</h4>
-              <ul class="feature-list">
-                <li>Prepared movie metadata and combined relevant item features.</li>
-                <li>Used text vectorization and cosine similarity to identify related titles.</li>
-                <li>Built a Flask interface and integrated poster retrieval for the recommendations.</li>
-              </ul>
-              <div class="tag-list"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">CountVectorizer</span><span class="tag">Cosine similarity</span><span class="tag">TMDB dataset</span></div>
-              <a class="text-link" href="https://github.com/Mohamed25092003/Movies_Recommendation_System" target="_blank" rel="noopener">View source repository <span>↗</span></a>
-            </div>
-          </article>
+            <p class="dossier-note">Clinical outputs are drafts intended for review by qualified healthcare professionals; the system is an assistive workflow, not an autonomous diagnostic service.</p>
+            <a class="link-editorial" href="https://github.com/Mohamed25092003" target="_blank" rel="noopener">
+              More projects on GitHub
+              <svg class="icon" aria-hidden="true"><use href="#ph-arrow-up-right"></use></svg>
+            </a>
+          </div>
         </div>
-      </div>
+      </article>
+
+      <!-- Dossier 02: DarkAtlas -->
+      <article class="dossier-article" id="darkatlas" data-dossier-title="DarkAtlas">
+        <div class="container dossier-split">
+          <div class="dossier-visual-col rv-item">
+            <div class="dossier-sticky-stage" data-gallery>
+              <div class="specimen-frame" data-surface="light">
+                <div class="specimen-canvas" data-open-lightbox role="button" tabindex="0" aria-label="Inspect screenshot full size">
+                  <img src="assets/darkatlas-agent-response.webp" width="1111" height="625" alt="DarkAtlas agent response with asset inventory and enrichment results" loading="lazy" decoding="async" data-stage-img>
+                </div>
+                <div class="specimen-bar">
+                  <p class="specimen-caption" data-stage-caption>DarkAtlas agent response with asset inventory and enrichment results</p>
+                  <button class="inspect-btn" type="button" data-open-lightbox>
+                    Inspect
+                    <svg class="icon" aria-hidden="true"><use href="#ph-arrows-out"></use></svg>
+                  </button>
+                </div>
+                <div class="plate-tabs" role="group" aria-label="DarkAtlas API captures">
+                  <button class="plate-tab" type="button" aria-pressed="true" data-surface="light" data-src="assets/darkatlas-agent-response.webp" data-alt="DarkAtlas agent response with asset inventory and enrichment results">
+                    <span class="plate-tab-title">Agent enrichment response</span>
+                  </button>
+                  <button class="plate-tab" type="button" aria-pressed="false" data-surface="light" data-src="assets/darkatlas-risk-response.webp" data-alt="DarkAtlas risk scoring response">
+                    <span class="plate-tab-title">Risk scoring response</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dossier-spec-col rv-item">
+            <span class="dossier-kicker">Cybersecurity · Agentic AI</span>
+            <h3>DarkAtlas <span>AI-powered asset risk analysis</span></h3>
+            <p class="dossier-summary">An attack-surface monitoring backend that combines deterministic security checks with LLM-based analysis. A LangChain agent can interpret a natural-language request and use focused tools to query assets, assess risk, enrich metadata, and generate reports.</p>
+            <div class="contribution-callout"><strong>My work:</strong> Designed the FastAPI service and agent workflow, built the asset-ingestion and deduplication logic, and implemented hybrid risk scoring and report-generation capabilities.</div>
+            <h4 class="spec-subhead">Engineering highlights</h4>
+            <ul class="ruled-list">
+              <li>Validated incoming asset records and normalized/deduplicated data before storing it.</li>
+              <li>Combined rule-based checks (including certificate expiry and exposed SSH) with AI analysis of metadata, tags, and service banners.</li>
+              <li>Exposed natural-language agent actions through REST endpoints and tool integrations.</li>
+              <li>Containerized the FastAPI and PostgreSQL services with Docker Compose.</li>
+            </ul>
+            <div class="spec-tags">
+              <span class="spec-tag">Python</span>
+              <span class="spec-tag">FastAPI</span>
+              <span class="spec-tag">LangChain</span>
+              <span class="spec-tag">Llama 3.3 via Groq</span>
+              <span class="spec-tag">SQLAlchemy</span>
+              <span class="spec-tag">PostgreSQL</span>
+              <span class="spec-tag">Pydantic</span>
+              <span class="spec-tag">Docker Compose</span>
+            </div>
+            <a class="link-editorial" href="https://github.com/Mohamed25092003/Ai-analysis-for-security" target="_blank" rel="noopener">
+              View source repository
+              <svg class="icon" aria-hidden="true"><use href="#ph-arrow-up-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Dossier 03: VeriFlow AI -->
+      <article class="dossier-article" id="veriflow" data-dossier-title="VeriFlow AI">
+        <div class="container dossier-split">
+          <div class="dossier-visual-col rv-item">
+            <div class="dossier-sticky-stage" data-gallery>
+              <div class="specimen-frame" data-surface="light">
+                <div class="specimen-canvas" data-open-lightbox role="button" tabindex="0" aria-label="Inspect diagram full size">
+                  <img src="assets/veriflow-architecture.webp" width="1600" height="973" alt="VeriFlow AI application architecture" loading="lazy" decoding="async" data-stage-img>
+                </div>
+                <div class="specimen-bar">
+                  <p class="specimen-caption" data-stage-caption>VeriFlow AI application architecture</p>
+                  <button class="inspect-btn" type="button" data-open-lightbox>
+                    Inspect
+                    <svg class="icon" aria-hidden="true"><use href="#ph-arrows-out"></use></svg>
+                  </button>
+                </div>
+                <div class="plate-tabs" role="group" aria-label="VeriFlow AI diagrams">
+                  <button class="plate-tab" type="button" aria-pressed="true" data-surface="light" data-src="assets/veriflow-architecture.webp" data-alt="VeriFlow AI application architecture">
+                    <span class="plate-tab-title">Architecture</span>
+                  </button>
+                  <button class="plate-tab" type="button" aria-pressed="false" data-surface="light" data-src="assets/veriflow-financial-workflow.webp" data-alt="VeriFlow AI financial document processing workflow">
+                    <span class="plate-tab-title">Financial workflow</span>
+                  </button>
+                  <button class="plate-tab" type="button" aria-pressed="false" data-surface="light" data-src="assets/veriflow-content-workflow.webp" data-alt="VeriFlow AI content review and publishing workflow">
+                    <span class="plate-tab-title">Content workflow</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dossier-spec-col rv-item">
+            <span class="dossier-kicker">Individually developed · AI backend</span>
+            <h3>VeriFlow AI <span>Business document &amp; content workflows</span></h3>
+            <p class="dossier-summary">Originally developed in the Impact Circles repository, VeriFlow AI is the portfolio name for an individually built FastAPI backend with two connected capabilities: financial document intelligence and AI-assisted content workflows.</p>
+            <div class="contribution-callout"><strong>Individual project:</strong> I designed and implemented the backend, data workflows, validation logic, persistence, and Docker-based local orchestration.</div>
+            <h4 class="spec-subhead">Two workflow engines</h4>
+            <ul class="ruled-list">
+              <li><strong>Financial assistant:</strong> extracts invoice/receipt data from PDFs and images using PDF parsing, OCR, and an LLM.</li>
+              <li><strong>Evidence and validation:</strong> checks extracted values against source text, validates totals, detects duplicates, and saves only validated expenses.</li>
+              <li><strong>Content workflow:</strong> generates LinkedIn, newsletter, and website drafts from supplied research or project information.</li>
+              <li><strong>Human review:</strong> supports revisions, reviewer approval, selected publishing channels, and publication status tracking.</li>
+            </ul>
+            <div class="spec-tags">
+              <span class="spec-tag">FastAPI</span>
+              <span class="spec-tag">Pydantic</span>
+              <span class="spec-tag">PostgreSQL</span>
+              <span class="spec-tag">SQLAlchemy</span>
+              <span class="spec-tag">Groq</span>
+              <span class="spec-tag">Tesseract OCR</span>
+              <span class="spec-tag">pypdf</span>
+              <span class="spec-tag">Docker Compose</span>
+            </div>
+            <p class="dossier-note">Publishing is implemented through a local HTTP mock publisher; external LinkedIn, CMS, and newsletter delivery integrations are not connected.</p>
+            <a class="link-editorial" href="https://github.com/Mohamed25092003/Impact_circles_Assignment" target="_blank" rel="noopener">
+              View source repository
+              <svg class="icon" aria-hidden="true"><use href="#ph-arrow-up-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Dossier 04: Sales Forecasting -->
+      <article class="dossier-article" id="sales" data-dossier-title="Sales Forecasting">
+        <div class="container dossier-split">
+          <div class="dossier-visual-col rv-item">
+            <div class="dossier-sticky-stage" data-gallery>
+              <div class="specimen-frame" data-surface="light">
+                <div class="specimen-canvas" data-open-lightbox role="button" tabindex="0" aria-label="Inspect chart full size">
+                  <img src="assets/sales-forecast-actual-vs-predicted.webp" width="857" height="451" alt="Actual and predicted units sold from a sales forecasting model" loading="lazy" decoding="async" data-stage-img>
+                </div>
+                <div class="specimen-bar">
+                  <p class="specimen-caption" data-stage-caption>Actual and predicted units sold from a sales forecasting model</p>
+                  <button class="inspect-btn" type="button" data-open-lightbox>
+                    Inspect
+                    <svg class="icon" aria-hidden="true"><use href="#ph-arrows-out"></use></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dossier-spec-col rv-item">
+            <span class="dossier-kicker">Collaborative project · Applied machine learning</span>
+            <h3>Sales forecasting &amp; demand prediction</h3>
+            <p class="dossier-summary">A time-series forecasting project that predicts units sold and total revenue across product categories. The application lets users select a category, upload a CSV, inspect predictions, and download the resulting output.</p>
+            <div class="contribution-callout"><strong>My contribution:</strong> I worked on exploratory data analysis, training selected forecasting models, building the Streamlit application, and Docker-based deployment.</div>
+            <h4 class="spec-subhead">Work delivered</h4>
+            <ul class="ruled-list">
+              <li>Explored the sales data and investigated distributions, relationships, and time-based patterns.</li>
+              <li>Trained selected XGBoost models and worked with time-based and lag features.</li>
+              <li>Built the Streamlit interface for category-based prediction and CSV upload/download workflows.</li>
+              <li>Packaged the application and model artifacts for reproducible Docker deployment.</li>
+            </ul>
+            <div class="spec-tags">
+              <span class="spec-tag">Python</span>
+              <span class="spec-tag">Pandas</span>
+              <span class="spec-tag">EDA</span>
+              <span class="spec-tag">XGBoost</span>
+              <span class="spec-tag">Scikit-learn</span>
+              <span class="spec-tag">Streamlit</span>
+              <span class="spec-tag">Docker</span>
+            </div>
+            <a class="link-editorial" href="https://github.com/Mohamed25092003/Sales-Forecasting-and-Demand-Prediction" target="_blank" rel="noopener">
+              View source repository
+              <svg class="icon" aria-hidden="true"><use href="#ph-arrow-up-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Dossier 05: Movie Recommendation System -->
+      <article class="dossier-article" id="movies" data-dossier-title="Movie Recommendation System">
+        <div class="container dossier-split">
+          <div class="dossier-visual-col rv-item">
+            <div class="dossier-sticky-stage" data-gallery>
+              <div class="specimen-frame" data-surface="light">
+                <div class="specimen-canvas" data-open-lightbox role="button" tabindex="0" aria-label="Inspect screenshot full size">
+                  <img src="assets/movie-recommender-demo.webp" width="1600" height="872" alt="Movie recommendation application showing similar movie recommendations" loading="lazy" decoding="async" data-stage-img>
+                </div>
+                <div class="specimen-bar">
+                  <p class="specimen-caption" data-stage-caption>Movie recommendation application showing similar movie recommendations</p>
+                  <button class="inspect-btn" type="button" data-open-lightbox>
+                    Inspect
+                    <svg class="icon" aria-hidden="true"><use href="#ph-arrows-out"></use></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dossier-spec-col rv-item">
+            <span class="dossier-kicker">Machine learning · Recommendation systems</span>
+            <h3>Movie recommendation system</h3>
+            <p class="dossier-summary">A content-based recommender built with the TMDB 5000 movie dataset. The application takes a movie title and returns similar movies using feature-based similarity.</p>
+            <div class="contribution-callout"><strong>My work:</strong> Implemented the recommendation pipeline and connected it to a Flask web interface.</div>
+            <h4 class="spec-subhead">Implementation</h4>
+            <ul class="ruled-list">
+              <li>Prepared movie metadata and combined relevant item features.</li>
+              <li>Used text vectorization and cosine similarity to identify related titles.</li>
+              <li>Built a Flask interface and integrated poster retrieval for the recommendations.</li>
+            </ul>
+            <div class="spec-tags">
+              <span class="spec-tag">Python</span>
+              <span class="spec-tag">Flask</span>
+              <span class="spec-tag">Pandas</span>
+              <span class="spec-tag">NumPy</span>
+              <span class="spec-tag">CountVectorizer</span>
+              <span class="spec-tag">Cosine similarity</span>
+              <span class="spec-tag">TMDB dataset</span>
+            </div>
+            <a class="link-editorial" href="https://github.com/Mohamed25092003/Movies_Recommendation_System" target="_blank" rel="noopener">
+              View source repository
+              <svg class="icon" aria-hidden="true"><use href="#ph-arrow-up-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </article>
     </section>
 
-    <section class="section" id="experience">
-      <div class="container experience-grid">
-        <div>
-          <div class="eyebrow">Experience & education</div>
-          <h2>Where I’ve<br><span class="accent-text">learned and led.</span></h2>
-          <p class="muted" style="max-width:340px;margin-top:18px;font-size:.9rem;">A mix of applied AI work, technical leadership, and focused training in data and machine learning.</p>
-          <div class="education-card">
-            <div><h3>Alexandria University</h3><p>Bachelor’s degree · Electronics & Communication Engineering<br>September 2021 – May 2026</p></div>
-            <div class="grade">CGPA 3.45 / 4.00</div>
-          </div>
-          <div class="award-strip">
-            <span class="award">2nd place · UGVC 2024</span>
-            <span class="award">3rd place · UGVC 2023</span>
-          </div>
-        </div>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-date">September 2026 – October 2026</div>
-            <h3>Transformix</h3><div class="timeline-role">AI Engineer Intern · Hybrid</div>
-            <p>Developed an AI-powered translation system using Amazon Bedrock and Claude models, and built AI agents to automate translation workflows in production pipelines.</p>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-date">October 2022 – December 2025</div>
-            <h3>Mind Cloud Robotics · Alexandria University</h3><div class="timeline-role">Head of Software Team</div>
-            <p>Contributed to ROS-based autonomous navigation integrating GPS, IMU, LiDAR, and encoder sensors. Later led software architecture and development improvements as the team advanced to 2nd place at UGVC 2024.</p>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-date">November 2024 – January 2025</div>
-            <h3>National Telecommunication Institute (NTI)</h3><div class="timeline-role">Data Analysis & Machine Learning Trainee</div>
-            <p>Built data cleaning, transformation, and analysis workflows with NumPy and Pandas; performed EDA and implemented predictive models.</p>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-date">October 2024 – May 2025</div>
-            <h3>Digital Egypt Pioneers Initiative (DEPI)</h3><div class="timeline-role">Data Science Trainee</div>
-            <p>Worked with relational data in SQL, data wrangling, feature engineering, and preparation of datasets for machine-learning workflows.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div class="credentials-section">
+      <section id="experience">
+        <div class="container experience-split">
+          <div class="experience-left">
+            <div class="experience-sticky rv-item">
+              <div>
+                <h2>Experience <span class="accent-text">&amp; education.</span></h2>
+                <p class="experience-intro">A mix of applied AI work, technical leadership, and focused training in data and machine learning.</p>
+              </div>
 
-    <section class="section" id="skills" style="padding-top:20px;">
-      <div class="container">
-        <div class="section-head">
-          <div><div class="eyebrow">Technical toolkit</div><h2>The tools behind <span class="accent-text">the work.</span></h2></div>
-          <p class="section-note">A practical toolkit across AI development, data science, backend engineering, and deployment.</p>
-        </div>
-        <div class="skills-wrap">
-          <div class="skill-group"><h3>AI & LLM Engineering</h3><div class="tag-list"><span class="tag">LLMs</span><span class="tag">LangChain</span><span class="tag">RAG</span><span class="tag">AI Agents</span><span class="tag">Groq</span><span class="tag">Hugging Face</span><span class="tag">Amazon Bedrock</span><span class="tag">Whisper</span><span class="tag">Prompt Engineering</span></div></div>
-          <div class="skill-group"><h3>Machine Learning & Data</h3><div class="tag-list"><span class="tag">Scikit-learn</span><span class="tag">XGBoost</span><span class="tag">TensorFlow</span><span class="tag">Keras</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">EDA</span><span class="tag">Feature Engineering</span><span class="tag">Model Evaluation</span></div></div>
-          <div class="skill-group"><h3>Backend & APIs</h3><div class="tag-list"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">Pydantic</span><span class="tag">SQLAlchemy</span><span class="tag">REST APIs</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">SQL</span></div></div>
-          <div class="skill-group"><h3>Engineering & Deployment</h3><div class="tag-list"><span class="tag">Docker</span><span class="tag">Docker Compose</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">GitLab CI/CD</span><span class="tag">Linux</span><span class="tag">Streamlit</span><span class="tag">Jupyter</span></div></div>
-          <div class="skill-group"><h3>Programming & Foundations</h3><div class="tag-list"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">C</span><span class="tag">C++</span><span class="tag">VHDL</span><span class="tag">MATLAB</span><span class="tag">OOP</span><span class="tag">Data Structures</span><span class="tag">Algorithms</span></div></div>
-          <div class="skill-group"><h3>Languages</h3><div class="tag-list"><span class="tag">Arabic · Native</span><span class="tag">English · High professional fluency</span><span class="tag">German · A2</span></div></div>
-        </div>
-      </div>
-    </section>
+              <div class="education-block">
+                <svg class="icon" aria-hidden="true"><use href="#ph-graduation-cap"></use></svg>
+                <h3>Alexandria University</h3>
+                <p>Bachelor’s degree · Electronics &amp; Communication Engineering<br>September 2021 - May 2026</p>
+                <div class="cgpa-line">CGPA 3.45 / 4.00</div>
+                <div class="award-row">
+                  <span class="award-tag">2nd place · UGVC 2024</span>
+                  <span class="award-tag">3rd place · UGVC 2023</span>
+                </div>
+              </div>
+            </div>
+          </div>
 
-    <section class="section contact-section" id="contact">
-      <div class="container">
-        <div class="contact-panel">
-          <div class="eyebrow">Have a project or opportunity?</div>
-          <h2>Let’s build something <span style="color:#43572c;">intelligent.</span></h2>
-          <p>I’m interested in AI engineering, LLM applications, and machine-learning systems that solve real problems. If you’re building something in that space, I’d be glad to connect.</p>
-          <div class="contact-actions">
-            <a class="btn btn-primary" href="mailto:mohamednaaguib@gmail.com">Email me <span>↗</span></a>
-            <a class="btn btn-ghost" href="https://www.linkedin.com/in/mohamed-naguib-656963243/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
-            <a class="btn btn-ghost" href="https://github.com/Mohamed25092003" target="_blank" rel="noopener">GitHub <span>↗</span></a>
-          </div>
-          <div class="contact-details">
-            <span>mohamednaaguib@gmail.com</span>
-            <span>+20 120 565 6863</span>
-            <span>Alexandria, Egypt</span>
+          <div class="experience-right">
+            <div class="timeline-ledger">
+              <div class="timeline-row rv-item">
+                <div class="timeline-date">September 2026 - October 2026</div>
+                <div class="timeline-body">
+                  <h3>Transformix</h3>
+                  <div class="timeline-role">AI Engineer Intern · Hybrid</div>
+                  <p>Developed an AI-powered translation system using Amazon Bedrock and Claude models, and built AI agents to automate translation workflows in production pipelines.</p>
+                </div>
+              </div>
+
+              <div class="timeline-row rv-item">
+                <div class="timeline-date">October 2022 - December 2025</div>
+                <div class="timeline-body">
+                  <h3>Mind Cloud Robotics · Alexandria University</h3>
+                  <div class="timeline-role">Head of Software Team</div>
+                  <p>Contributed to ROS-based autonomous navigation integrating GPS, IMU, LiDAR, and encoder sensors. Later led software architecture and development improvements as the team advanced to 2nd place at UGVC 2024.</p>
+                </div>
+              </div>
+
+              <div class="timeline-row rv-item">
+                <div class="timeline-date">November 2024 - January 2025</div>
+                <div class="timeline-body">
+                  <h3>National Telecommunication Institute (NTI)</h3>
+                  <div class="timeline-role">Data Analysis &amp; Machine Learning Trainee</div>
+                  <p>Built data cleaning, transformation, and analysis workflows with NumPy and Pandas. Performed EDA and implemented predictive models.</p>
+                </div>
+              </div>
+
+              <div class="timeline-row rv-item">
+                <div class="timeline-date">October 2024 - May 2025</div>
+                <div class="timeline-body">
+                  <h3>Digital Egypt Pioneers Initiative (DEPI)</h3>
+                  <div class="timeline-role">Data Science Trainee</div>
+                  <p>Worked with relational data in SQL, data wrangling, feature engineering, and preparation of datasets for machine-learning workflows.</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+      </section>
+
+      <section class="skills-band" id="skills">
+        <div class="container">
+          <div class="section-header-stack rv-item">
+            <h2 class="section-title">Technical toolkit<span class="accent-text">.</span></h2>
+            <p class="section-lead">A practical toolkit across AI development, data science, backend engineering, and deployment.</p>
+          </div>
+
+          <div class="toolkit-matrix">
+            <div class="toolkit-cell rv-item">
+              <svg class="icon" aria-hidden="true"><use href="#ph-cpu"></use></svg>
+              <h3>AI &amp; LLM Engineering</h3>
+              <div class="toolkit-items">
+                <span>LLMs</span><span>LangChain</span><span>RAG</span><span>AI Agents</span><span>Groq</span><span>Hugging Face</span><span>Amazon Bedrock</span><span>Whisper</span><span>Prompt Engineering</span>
+              </div>
+            </div>
+
+            <div class="toolkit-cell rv-item">
+              <svg class="icon" aria-hidden="true"><use href="#ph-chart-line-up"></use></svg>
+              <h3>Machine Learning &amp; Data</h3>
+              <div class="toolkit-items">
+                <span>Scikit-learn</span><span>XGBoost</span><span>TensorFlow</span><span>Keras</span><span>Pandas</span><span>NumPy</span><span>EDA</span><span>Feature Engineering</span><span>Model Evaluation</span>
+              </div>
+            </div>
+
+            <div class="toolkit-cell rv-item">
+              <svg class="icon" aria-hidden="true"><use href="#ph-database"></use></svg>
+              <h3>Backend &amp; APIs</h3>
+              <div class="toolkit-items">
+                <span>Python</span><span>FastAPI</span><span>Flask</span><span>Pydantic</span><span>SQLAlchemy</span><span>REST APIs</span><span>PostgreSQL</span><span>MongoDB</span><span>SQL</span>
+              </div>
+            </div>
+
+            <div class="toolkit-cell rv-item">
+              <svg class="icon" aria-hidden="true"><use href="#ph-cloud-arrow-up"></use></svg>
+              <h3>Engineering &amp; Deployment</h3>
+              <div class="toolkit-items">
+                <span>Docker</span><span>Docker Compose</span><span>Git</span><span>GitHub</span><span>GitLab CI/CD</span><span>Linux</span><span>Streamlit</span><span>Jupyter</span>
+              </div>
+            </div>
+
+            <div class="toolkit-cell rv-item">
+              <svg class="icon" aria-hidden="true"><use href="#ph-code"></use></svg>
+              <h3>Programming &amp; Foundations</h3>
+              <div class="toolkit-items">
+                <span>Python</span><span>SQL</span><span>C</span><span>C++</span><span>VHDL</span><span>MATLAB</span><span>OOP</span><span>Data Structures</span><span>Algorithms</span>
+              </div>
+            </div>
+
+            <div class="toolkit-cell rv-item">
+              <svg class="icon" aria-hidden="true"><use href="#ph-translate"></use></svg>
+              <h3>Languages</h3>
+              <div class="toolkit-items">
+                <span>Arabic · Native</span><span>English · High professional fluency</span><span>German · A2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Core Areas Kinetic Strip -->
+    <div class="marquee-band" role="group" aria-label="Core areas" tabindex="0">
+      <div class="marquee-viewport">
+        <div class="marquee-group">
+          <span class="marquee-item">LLM applications</span>
+          <span class="marquee-item">Agentic AI</span>
+          <span class="marquee-item">Machine learning</span>
+          <span class="marquee-item">Backend engineering</span>
+          <span class="marquee-item">AI product delivery</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-item">LLM applications</span>
+          <span class="marquee-item">Agentic AI</span>
+          <span class="marquee-item">Machine learning</span>
+          <span class="marquee-item">Backend engineering</span>
+          <span class="marquee-item">AI product delivery</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-item">LLM applications</span>
+          <span class="marquee-item">Agentic AI</span>
+          <span class="marquee-item">Machine learning</span>
+          <span class="marquee-item">Backend engineering</span>
+          <span class="marquee-item">AI product delivery</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-item">LLM applications</span>
+          <span class="marquee-item">Agentic AI</span>
+          <span class="marquee-item">Machine learning</span>
+          <span class="marquee-item">Backend engineering</span>
+          <span class="marquee-item">AI product delivery</span>
+        </div>
       </div>
-    </section>
+    </div>
+    <div class="closing">
+      <section class="contact-section" id="contact">
+        <div class="container">
+          <div class="contact-top rv-item">
+            <span class="contact-kicker">Have a project or opportunity?</span>
+            <h2>Let’s build something<br><span class="accent-text">intelligent.</span></h2>
+            <p>I’m interested in AI engineering, LLM applications, and machine-learning systems that solve real problems. If you’re building something in that space, I’d be glad to connect.</p>
+          </div>
+
+          <div class="contact-lower rv-item">
+            <div class="contact-actions">
+              <a class="btn-primary" href="mailto:mohamednaaguib@gmail.com">
+                Email me
+                <svg class="icon" aria-hidden="true"><use href="#ph-arrow-up-right"></use></svg>
+              </a>
+              <a class="link-editorial" href="https://www.linkedin.com/in/mohamed-naguib-656963243/" target="_blank" rel="noopener">
+                LinkedIn
+                <svg class="icon" aria-hidden="true"><use href="#ph-arrow-up-right"></use></svg>
+              </a>
+              <a class="link-editorial" href="https://github.com/Mohamed25092003" target="_blank" rel="noopener">
+                GitHub
+                <svg class="icon" aria-hidden="true"><use href="#ph-arrow-up-right"></use></svg>
+              </a>
+            </div>
+
+            <div class="contact-ledger">
+              <div class="contact-row">
+                <a class="contact-row-val" href="mailto:mohamednaaguib@gmail.com">mohamednaaguib@gmail.com</a>
+                <button class="copy-icon-btn" type="button" data-copy="mohamednaaguib@gmail.com" aria-label="Copy email address" title="Copy email">
+                  <svg class="icon" aria-hidden="true"><use href="#ph-copy"></use></svg>
+                </button>
+              </div>
+              <div class="contact-row">
+                <a class="contact-row-val" href="tel:+201205656863">+20 120 565 6863</a>
+                <button class="copy-icon-btn" type="button" data-copy="+20 120 565 6863" aria-label="Copy phone number" title="Copy phone">
+                  <svg class="icon" aria-hidden="true"><use href="#ph-copy"></use></svg>
+                </button>
+              </div>
+              <div class="contact-row">
+                <span class="contact-row-val">Alexandria, Egypt</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="container footer-row">
+          <span>© <span id="year"></span> Mohamed Naguib. Built with purpose.</span>
+          <div class="footer-links">
+            <a href="https://github.com/Mohamed25092003" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/mohamed-naguib-656963243/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="#top">
+              Back to top
+              <svg class="icon" aria-hidden="true"><use href="#ph-arrow-up"></use></svg>
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
   </main>
 
-  <footer>
-    <div class="container footer-row">
-      <span>© <span id="year"></span> Mohamed Naguib. Built with purpose.</span>
-      <div class="footer-links"><a href="https://github.com/Mohamed25092003" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mohamed-naguib-656963243/" target="_blank" rel="noopener">LinkedIn</a><a class="back-top" href="#top">Back to top ↑</a></div>
+  <!-- Full-Resolution Specimen Inspection Lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightboxTitle">
+    <div class="lightbox-bar">
+      <div>
+        <p class="lightbox-title" id="lightboxTitle"></p>
+        <p class="lightbox-sub" id="lightboxCaption"></p>
+      </div>
+      <div class="lightbox-controls">
+        <button class="icon-btn" id="lightboxPrev" type="button" aria-label="Previous diagram">
+          <svg class="icon" aria-hidden="true"><use href="#ph-caret-left"></use></svg>
+        </button>
+        <button class="icon-btn" id="lightboxNext" type="button" aria-label="Next diagram">
+          <svg class="icon" aria-hidden="true"><use href="#ph-caret-right"></use></svg>
+        </button>
+        <button class="inspect-btn" id="lightboxZoom" type="button" aria-pressed="false">100%</button>
+        <button class="icon-btn" id="lightboxClose" type="button" aria-label="Close preview">
+          <svg class="icon" aria-hidden="true"><use href="#ph-x"></use></svg>
+        </button>
+      </div>
     </div>
-  </footer>
+    <div class="lightbox-body" id="lightboxBody" data-lenis-prevent>
+      <img id="lightboxImg" alt="">
+    </div>
+  </dialog>
 
-  <script>
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-    });
-    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-    }));
-
-    const filterButtons = document.querySelectorAll(".filter-btn");
-    const projectCards = document.querySelectorAll(".project-card");
-    filterButtons.forEach(button => {
-      button.addEventListener("click", () => {
-        const filter = button.dataset.filter;
-        filterButtons.forEach(item => {
-          const active = item === button;
-          item.classList.toggle("active", active);
-          item.setAttribute("aria-pressed", String(active));
-        });
-        projectCards.forEach(card => {
-          const categories = card.dataset.category.split(" ");
-          card.hidden = filter !== "all" && !categories.includes(filter);
-        });
-      });
-    });
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+  <script src="scripts/vendor/lenis.min.js" defer></script>
+  <script src="scripts/main.js" defer></script>
 </body>
 </html>
